@@ -248,3 +248,2555 @@
                                 </p>
                             </div>
                             <button onclick="openPostModal(null, null, null, null, true)" class="admin-only shrink-0 bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition-colors flex items-center gap-1.5">
+                                <i data-lucide="leaf" class="w-3.5 h-3.5 text-emerald-300"></i>Add to Evergreen Bank
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Controls Bar -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="inline-flex bg-slate-100 p-1 rounded-xl self-start">
+                            <button onclick="setCalendarView('month')" id="view-btn-month" class="cal-view-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-iita-700 shadow-xs flex items-center gap-1.5">
+                                <i data-lucide="calendar" class="w-3.5 h-3.5"></i>Monthly Grid
+                            </button>
+                            <button onclick="setCalendarView('kanban')" id="view-btn-kanban" class="cal-view-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
+                                <i data-lucide="columns-3" class="w-3.5 h-3.5"></i>Kanban Board
+                            </button>
+                            <button onclick="setCalendarView('evergreen')" id="view-btn-evergreen" class="cal-view-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
+                                <i data-lucide="leaf" class="w-3.5 h-3.5 text-emerald-600"></i>Evergreen Bank
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <select id="filter-pillar" onchange="renderCalendar()" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-iita-600">
+                                <option value="ALL">All 5 Content Pillars</option>
+                                <option value="Flagship Training Promos">Flagship Training Promos</option>
+                                <option value="Training Nuggets">Training Nuggets</option>
+                                <option value="Fellowships & Alumni">Fellowships &amp; Alumni</option>
+                                <option value="Short-Form Video & BTS">Short-Form Video &amp; BTS</option>
+                                <option value="Institutional Milestones">Institutional Milestones</option>
+                            </select>
+                            <select id="filter-platform" onchange="renderCalendar()" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-iita-600">
+                                <option value="ALL">All Platforms</option>
+                                <option value="LinkedIn">LinkedIn</option>
+                                <option value="Instagram">Instagram</option>
+                                <option value="X">X</option>
+                                <option value="Facebook">Facebook</option>
+                            </select>
+                            <div id="month-nav-controls" class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2 py-1">
+                                <button onclick="changeMonth(-1)" class="p-1 text-slate-600 hover:text-iita-700"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                                <span id="current-month-label" class="text-xs font-bold text-slate-800 min-w-[105px] text-center">January 2027</span>
+                                <button onclick="changeMonth(1)" class="p-1 text-slate-600 hover:text-iita-700"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Monthly Calendar Grid View -->
+                    <div id="calendar-month-view" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="grid grid-cols-7 bg-slate-50 border-b border-slate-200 text-center text-[11px] font-bold uppercase tracking-wider text-slate-500 py-2.5">
+                            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                        </div>
+                        <div id="calendar-grid" class="grid grid-cols-7 divide-x divide-y divide-slate-100"></div>
+                    </div>
+
+                    <!-- 5-Stage Kanban Board View -->
+                    <div id="calendar-kanban-view" class="hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4"></div>
+
+                    <!-- Evergreen Content Bank View -->
+                    <div id="calendar-evergreen-view" class="hidden space-y-4">
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-start gap-3">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-emerald-700 shrink-0 mt-0.5"></i>
+                            <div class="text-xs text-emerald-900">
+                                <p class="font-bold">Evergreen Content Bank (Q2 Blackout Shield)</p>
+                                <p class="mt-0.5 text-emerald-800">Keep 10–12 pre-approved Training Nuggets and Alumni Spotlights ready here to deploy whenever the team is busy executing live workshops.</p>
+                            </div>
+                        </div>
+                        <div id="evergreen-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                    </div>
+                </section>
+
+                <!-- ======================================================= -->
+                <!-- MODULE 2: AI CAPTION & PLATFORM ADAPTER + UTM BUILDER   -->
+                <!-- ======================================================= -->
+                <section id="tab-captions" class="tab-section hidden space-y-6">
+                    <!-- Viewer Mode Lock Banner -->
+                    <div class="viewer-only bg-amber-50 border border-amber-200 rounded-2xl p-6 text-center space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto">
+                            <i data-lucide="lock" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">Admin Access Required</h3>
+                        <p class="text-xs text-slate-600 max-w-md mx-auto">The AI Caption Adapter &amp; UTM Builder is restricted to the IITA-CDO Admin to protect official campaign drafts. Sign in as Admin to generate captions and save posts to the calendar.</p>
+                        <button onclick="openAdminLoginModal()" class="bg-iita-700 hover:bg-iita-800 text-white text-xs font-semibold px-5 py-2.5 rounded-xl shadow-xs inline-flex items-center gap-2">
+                            <i data-lucide="key-round" class="w-4 h-4 text-gold-500"></i>
+                            <span>Sign In as Admin</span>
+                        </button>
+                    </div>
+
+                    <!-- Admin-Only Caption Studio -->
+                    <div class="admin-only space-y-6">
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Quick-Start 2027 Presets</label>
+                                <div class="flex flex-wrap gap-2">
+                                    <button onclick="applyCaptionPreset('masterclass')" class="px-3 py-1.5 rounded-xl bg-iita-50 hover:bg-iita-100 text-iita-700 border border-iita-200 text-xs font-semibold transition-colors">3-Stage Masterclass Promo</button>
+                                    <button onclick="applyCaptionPreset('nuggets')" class="px-3 py-1.5 rounded-xl bg-iita-50 hover:bg-iita-100 text-iita-700 border border-iita-200 text-xs font-semibold transition-colors">Training Nuggets Carousel</button>
+                                    <button onclick="applyCaptionPreset('fellows')" class="px-3 py-1.5 rounded-xl bg-iita-50 hover:bg-iita-100 text-iita-700 border border-iita-200 text-xs font-semibold transition-colors">Fellows in Focus</button>
+                                    <button onclick="applyCaptionPreset('recap')" class="px-3 py-1.5 rounded-xl bg-iita-50 hover:bg-iita-100 text-iita-700 border border-iita-200 text-xs font-semibold transition-colors">Partner-Tagged Recap</button>
+                                    <button onclick="applyCaptionPreset('video')" class="px-3 py-1.5 rounded-xl bg-iita-50 hover:bg-iita-100 text-iita-700 border border-iita-200 text-xs font-semibold transition-colors">25-Sec Video Hook</button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                                <div class="lg:col-span-7 space-y-3">
+                                    <label class="block text-xs font-bold text-slate-700">Campaign / Announcement Brief</label>
+                                    <textarea id="caption-brief" rows="6" placeholder="Describe the training, fellowship, key dates, target audience, or takeaway..." class="w-full rounded-xl border border-slate-300 p-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-iita-600"></textarea>
+                                    <div class="flex flex-wrap items-center justify-between gap-3">
+                                        <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+                                            <input id="caption-use-vault" type="checkbox" checked class="rounded text-iita-700 focus:ring-iita-600">
+                                            <span>Include IITA-CDO brand hashtags &amp; 2027 editorial guardrails</span>
+                                        </label>
+                                        <button id="btn-generate-captions" onclick="generateAiCaptions()" class="bg-iita-700 hover:bg-iita-800 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-xs transition-colors flex items-center gap-2">
+                                            <i data-lucide="sparkles" class="w-4 h-4 text-gold-500"></i>
+                                            <span>Generate 4 Platform Captions</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="lg:col-span-5 bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-3.5">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-bold text-iita-700 flex items-center gap-1.5"><i data-lucide="link" class="w-3.5 h-3.5 text-iitaOrange-600"></i>Built-in UTM Link Builder</span>
+                                        <span class="text-[10px] text-slate-500">Auto-appended per channel</span>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Registration / Portal URL (Optional)</label>
+                                        <input id="utm-base-url" type="url" oninput="updateUtmPreview()" placeholder="https://learn.iita.org/courses/csa-2027" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-iita-600">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Campaign Name (utm_campaign)</label>
+                                        <input id="utm-slug" type="text" oninput="updateUtmPreview()" placeholder="e.g., csa_masterclass_2027" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-iita-600">
+                                    </div>
+                                    <div id="utm-preview-box" class="text-[10px] font-mono text-iita-700 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 truncate">
+                                        Preview: https://learn.iita.org/...?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=csa_2027
+                                    </div>
+
+                                    <!-- Optional Flyer Attachment -->
+                                    <div class="pt-2 border-t border-slate-200 space-y-2">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-[11px] font-bold text-slate-700">Optional Training Flyer</span>
+                                            <span class="text-[10px] text-slate-400">Carries to Preview &amp; Calendar</span>
+                                        </div>
+                                        <div id="caption-flyer-empty">
+                                            <label class="flex items-center justify-center gap-2 px-3 py-2 border border-dashed border-slate-300 rounded-lg bg-white hover:border-iita-600 hover:bg-iita-50/40 cursor-pointer text-xs font-medium text-slate-600 transition-colors">
+                                                <i data-lucide="upload-cloud" class="w-4 h-4 text-iita-700"></i>
+                                                <span>Attach Training Flyer (JPG, PNG, WebP)</span>
+                                                <input type="file" id="caption-flyer-input" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="handleCaptionFlyerUpload(event)">
+                                            </label>
+                                        </div>
+                                        <div id="caption-flyer-preview" class="hidden flex items-center gap-2.5 bg-white p-2 rounded-lg border border-slate-200">
+                                            <img id="caption-flyer-img" src="" alt="Flyer" class="w-11 h-11 rounded object-cover border border-slate-200 shrink-0">
+                                            <div class="min-w-0 flex-1">
+                                                <p class="text-[11px] font-semibold text-slate-800 truncate">Flyer Attached</p>
+                                                <p id="caption-flyer-meta" class="text-[10px] text-slate-500">Optimized</p>
+                                            </div>
+                                            <button type="button" onclick="clearCaptionFlyer()" class="p-1.5 text-slate-400 hover:text-red-600 rounded" title="Remove Flyer">
+                                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="captions-output-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+                    </div>
+                </section>
+
+                <!-- ======================================================= -->
+                <!-- MODULE 3: POST PREVIEWER                                -->
+                <!-- ======================================================= -->
+                <section id="tab-previewer" class="tab-section hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-4 h-fit">
+                            <h3 class="text-base font-bold text-iita-700">Post Composer &amp; Asset Check</h3>
+
+                            <!-- Load from Training Calendar (Available to Everyone) -->
+                            <div class="bg-iita-50/70 border border-iita-200 rounded-xl p-3 space-y-1.5">
+                                <label class="block text-[11px] font-bold text-iita-800 uppercase tracking-wide">Load from Training Calendar</label>
+                                <select id="preview-post-select" onchange="loadPostIntoPreviewer(this.value)" class="w-full rounded-lg border border-iita-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-iita-600">
+                                    <option value="">— Select a saved training post —</option>
+                                </select>
+                            </div>
+
+                            <!-- Admin-Only Direct Flyer Upload -->
+                            <div class="admin-only">
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Upload / Swap Flyer</label>
+                                <div class="flex items-center gap-2">
+                                    <label class="flex-1 flex items-center justify-center gap-2 px-4 py-3 border-2 border-dashed border-slate-300 rounded-xl cursor-pointer hover:border-iita-600 hover:bg-iita-50/40 transition-colors text-xs font-medium text-slate-600">
+                                        <i data-lucide="upload-cloud" class="w-4 h-4 text-iita-700"></i>
+                                        <span id="upload-filename" class="truncate">Choose image from device...</span>
+                                        <input type="file" id="preview-image-input" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="handlePreviewImageUpload(event)">
+                                    </label>
+                                    <button onclick="clearPreviewImage()" class="p-3 rounded-xl border border-slate-200 text-slate-500 hover:text-red-600 hover:bg-red-50 text-xs" title="Remove Image">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                                <button id="btn-save-preview-flyer" onclick="savePreviewFlyerToPost()" class="hidden mt-2 w-full bg-iitaOrange-600 hover:bg-iitaOrange-700 text-white text-xs font-semibold py-2 px-3 rounded-xl shadow-xs transition-colors flex items-center justify-center gap-1.5">
+                                    <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                                    <span>Save Flyer to Training Post</span>
+                                </button>
+                            </div>
+
+                            <!-- Aspect Ratio Crop Tester (Available to Everyone) -->
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Aspect Ratio Crop Tester</label>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <button onclick="setPreviewAspect('aspect-square')" data-aspect="aspect-square" class="aspect-btn py-2 rounded-xl border text-xs font-semibold bg-iita-700 text-white border-iita-700">1:1 Square</button>
+                                    <button onclick="setPreviewAspect('aspect-[4/5]')" data-aspect="aspect-[4/5]" class="aspect-btn py-2 rounded-xl border text-xs font-semibold bg-white text-slate-700 border-slate-200 hover:bg-slate-50">4:5 Portrait</button>
+                                    <button onclick="setPreviewAspect('aspect-video')" data-aspect="aspect-video" class="aspect-btn py-2 rounded-xl border text-xs font-semibold bg-white text-slate-700 border-slate-200 hover:bg-slate-50">16:9 Wide</button>
+                                </div>
+                            </div>
+
+                            <!-- Caption Textarea -->
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Caption Text</label>
+                                <textarea id="preview-caption" rows="5" oninput="renderPostPreview()" placeholder="Select a training post above to preview its caption..." class="w-full rounded-xl border border-slate-300 p-3 text-xs focus:outline-none focus:ring-2 focus:ring-iita-600"></textarea>
+                            </div>
+
+                            <div class="flex gap-2">
+                                <button onclick="copyText(document.getElementById('preview-caption').value, 'Caption copied!')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold py-2.5 rounded-xl transition-colors flex items-center justify-center gap-1.5">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>Copy Caption
+                                </button>
+                                <button onclick="sendPreviewToCalendar()" class="admin-only flex-1 bg-iita-700 hover:bg-iita-800 text-white text-xs font-semibold py-2.5 rounded-xl transition-colors flex items-center justify-center gap-1.5">
+                                    <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>Save to Calendar
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right Live Mockup -->
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="bg-white rounded-2xl border border-slate-200 p-2 flex flex-wrap gap-1.5 shadow-xs">
+                                <button onclick="setPreviewPlatform('LinkedIn')" data-plat="LinkedIn" class="plat-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-iita-700 text-white"><i class="fa-brands fa-linkedin mr-1.5"></i>LinkedIn</button>
+                                <button onclick="setPreviewPlatform('Instagram')" data-plat="Instagram" class="plat-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100"><i class="fa-brands fa-instagram mr-1.5"></i>Instagram</button>
+                                <button onclick="setPreviewPlatform('X')" data-plat="X" class="plat-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100"><i class="fa-brands fa-x-twitter mr-1.5"></i>X</button>
+                                <button onclick="setPreviewPlatform('Facebook')" data-plat="Facebook" class="plat-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100"><i class="fa-brands fa-facebook mr-1.5"></i>Facebook</button>
+                            </div>
+
+                            <div class="bg-gold-50 border border-gold-100 text-gold-700 rounded-xl p-3.5 text-xs flex items-start gap-2.5">
+                                <i data-lucide="lightbulb" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>
+                                <span id="preview-format-tip-text"></span>
+                            </div>
+
+                            <div id="preview-mockup-container" class="flex justify-center"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ======================================================= -->
+                <!-- MODULE 4: BRAND & HASHTAG VAULT                         -->
+                <!-- ======================================================= -->
+                <section id="tab-vault" class="tab-section hidden space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Official IITA-CDO Brand Assets &amp; Hashtags</h3>
+                            <p class="text-xs text-slate-500">One-click copy for boilerplates, partner tags, hashtag sets, and 2027 editorial guardrails.</p>
+                        </div>
+                        <button onclick="openVaultModal()" class="admin-only bg-iita-700 hover:bg-iita-800 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xs transition-colors shrink-0 flex items-center gap-1.5">
+                            <i data-lucide="plus" class="w-4 h-4"></i>Add Vault Card
+                        </button>
+                    </div>
+                    <div id="vault-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+                </section>
+
+                <!-- ======================================================= -->
+                <!-- MODULE 5: COMMENT RESPONDER                             -->
+                <!-- ======================================================= -->
+                <section id="tab-responder" class="tab-section hidden space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Institutional Comment &amp; DM Responder</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Paste any public comment or DM to draft 3 on-brand IITA-CDO replies in seconds.</p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="setSampleComment('How do I register for the Climate-Smart Agriculture Masterclass?')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-iita-50 hover:text-iita-700 text-slate-700 text-xs font-medium transition-colors">"How do I register for the CSA Masterclass?"</button>
+                            <button onclick="setSampleComment('Is there a certificate or fee for this training?')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-iita-50 hover:text-iita-700 text-slate-700 text-xs font-medium transition-colors">"Is there a certificate or fee?"</button>
+                            <button onclick="setSampleComment('When is the next MSc Graduate Research Fellowship opening?')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-iita-50 hover:text-iita-700 text-slate-700 text-xs font-medium transition-colors">"When is the next fellowship?"</button>
+                        </div>
+
+                        <textarea id="responder-input" rows="4" placeholder="Paste the incoming comment or DM here..." class="w-full rounded-xl border border-slate-300 p-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-iita-600"></textarea>
+
+                        <div class="flex justify-end">
+                            <button id="btn-generate-replies" onclick="generateCommentReplies()" class="bg-iita-700 hover:bg-iita-800 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-xs transition-colors flex items-center gap-2">
+                                <i data-lucide="message-square-reply" class="w-4 h-4 text-gold-500"></i>
+                                <span>Draft 3 Institutional Replies</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="responder-output" class="grid grid-cols-1 lg:grid-cols-3 gap-5"></div>
+                </section>
+
+                <!-- ======================================================= -->
+                <!-- MODULE 6: 2026–2027 IMPACT & KPI DASHBOARD              -->
+                <!-- ======================================================= -->
+                <section id="tab-impact" class="tab-section hidden space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+                            <p class="text-xs font-semibold text-slate-500">Total Organic Views</p>
+                            <p class="text-2xl font-extrabold text-iita-700 mt-1">141,396</p>
+                            <p class="text-[11px] font-semibold text-emerald-700 mt-1.5">2027 Target: 234,000+ (+65%)</p>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+                            <p class="text-xs font-semibold text-slate-500">Total Engagements</p>
+                            <p class="text-2xl font-extrabold text-iita-700 mt-1">19,857</p>
+                            <p class="text-[11px] font-semibold text-emerald-700 mt-1.5">2027 Target: 27,950+ (+41%)</p>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+                            <p class="text-xs font-semibold text-slate-500">LinkedIn Eng. Rate (2026)</p>
+                            <p class="text-2xl font-extrabold text-iita-700 mt-1">16.74%</p>
+                            <p class="text-[11px] font-semibold text-slate-500 mt-1.5">4.9x Sector Avg (3.4%) • Goal: &gt;12%</p>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+                            <p class="text-xs font-semibold text-slate-500">X (@IITA_CDO) Eng. Rate</p>
+                            <p class="text-2xl font-extrabold text-iita-700 mt-1">12.29%</p>
+                            <p class="text-[11px] font-semibold text-slate-500 mt-1.5">5.1x Sector Avg (2.4%) • 100% Organic</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+                        <div class="inline-flex bg-slate-100 p-1 rounded-xl self-start">
+                            <button onclick="setImpactMode('baseline')" id="impact-btn-baseline" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-white text-iita-700 shadow-xs">2026 Audit Baseline</button>
+                            <button onclick="setImpactMode('live')" id="impact-btn-live" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900">2027 Live Tracker</button>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="copyLeadershipSummary()" class="bg-iita-50 hover:bg-iita-100 text-iita-700 border border-iita-200 text-xs font-semibold px-3.5 py-2 rounded-xl transition-colors flex items-center gap-1.5">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>Copy Leadership Summary
+                            </button>
+                            <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition-colors flex items-center gap-1.5">
+                                <i data-lucide="printer" class="w-3.5 h-3.5"></i>Print Report
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2026 Audit Baseline View -->
+                    <div id="impact-baseline-view" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-900">LinkedIn 2026 Monthly Impressions</h4>
+                                    <p class="text-xs text-slate-500">Red bars highlight the Apr–Jun Q2 Posting Blackout (0 posts, 509 impressions).</p>
+                                </div>
+                                <span class="text-[11px] font-bold bg-red-50 text-red-700 px-2.5 py-1 rounded-full border border-red-200">Q2 Blackout</span>
+                            </div>
+                            <div class="h-72"><canvas id="chart-li-2026"></canvas></div>
+                        </div>
+                        <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
+                            <h4 class="text-sm font-bold text-slate-900">2026 Channel Share</h4>
+                            <p class="text-xs text-slate-500">141,396 total organic views across 4 platforms.</p>
+                            <div class="h-72"><canvas id="chart-ch-2026"></canvas></div>
+                        </div>
+                    </div>
+
+                    <!-- 2027 Live Tracker View -->
+                    <div id="impact-live-view" class="hidden space-y-6">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                            <!-- Admin-Only Metric Logger Form -->
+                            <form onsubmit="handleSaveMetric(event)" class="admin-only lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3.5 h-fit no-print">
+                                <h4 class="text-sm font-bold text-iita-700">Log 2027 Monthly Metrics</h4>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Month</label>
+                                        <select id="metric-month" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs">
+                                            <option>Jan 2027</option><option>Feb 2027</option><option>Mar 2027</option>
+                                            <option>Apr 2027</option><option>May 2027</option><option>Jun 2027</option>
+                                            <option>Jul 2027</option><option>Aug 2027</option><option>Sep 2027</option>
+                                            <option>Oct 2027</option><option>Nov 2027</option><option>Dec 2027</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Platform</label>
+                                        <select id="metric-platform" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs">
+                                            <option>LinkedIn</option><option>Instagram</option><option>X</option><option>Facebook</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2.5">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Views / Imp.</label>
+                                        <input id="metric-views" type="number" min="0" required placeholder="12500" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Engagements</label>
+                                        <input id="metric-eng" type="number" min="0" required placeholder="1850" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">UTM Clicks</label>
+                                        <input id="metric-utm" type="number" min="0" value="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs">
+                                    </div>
+                                </div>
+                                <button type="submit" class="w-full bg-iita-700 hover:bg-iita-800 text-white text-xs font-semibold py-2.5 rounded-xl transition-colors">Log Monthly Entry</button>
+                            </form>
+
+                            <div id="live-chart-wrapper" class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
+                                <h4 class="text-sm font-bold text-slate-900">2027 Live Organic Views &amp; Engagements</h4>
+                                <div class="h-64"><canvas id="chart-live-2027"></canvas></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-x-auto">
+                            <table class="w-full text-left text-xs">
+                                <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase text-[10px]">
+                                    <tr>
+                                        <th class="px-4 py-3">Month</th>
+                                        <th class="px-4 py-3">Platform</th>
+                                        <th class="px-4 py-3">Views / Imp.</th>
+                                        <th class="px-4 py-3">Engagements</th>
+                                        <th class="px-4 py-3">Eng. Rate</th>
+                                        <th class="px-4 py-3">UTM Clicks</th>
+                                        <th class="px-4 py-3 text-right no-print admin-only">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="metrics-table-body" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL: ADMIN SIGN-IN                                                -->
+    <!-- =================================================================== -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+            <div class="bg-iita-700 text-white px-6 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-gold-500"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold">Admin Sign-In — IITA-CDO Command Center</h3>
+                        <p class="text-[11px] text-iita-200">Unlock editing, uploads, and workspace settings</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('admin-login-modal')" class="p-1 text-iita-200 hover:text-white rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+                <div id="login-error-box" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-semibold px-3.5 py-2.5 rounded-xl"></div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Admin Username</label>
+                    <input id="login-username" type="text" required autocomplete="username" placeholder="admin" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-iita-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Admin Password</label>
+                    <div class="relative">
+                        <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter password" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-iita-600">
+                        <button type="button" onclick="togglePasswordVisibility('login-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700" title="Show/Hide Password">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                <p class="text-[11px] text-slate-500 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                    Default credentials: <strong class="text-slate-700">admin</strong> / <strong class="text-slate-700">IITA-CDO-2027</strong> (Changeable in Admin Settings)
+                </p>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('admin-login-modal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">Cancel</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-iita-700 hover:bg-iita-800 text-white text-xs font-semibold shadow-xs flex items-center gap-1.5">
+                        <i data-lucide="unlock" class="w-3.5 h-3.5 text-gold-500"></i>
+                        <span>Unlock Admin Mode</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL: READ-ONLY POST INSPECTOR (FOR VIEWER MODE)                   -->
+    <!-- =================================================================== -->
+    <div id="viewer-post-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold shrink-0">Read-Only</span>
+                    <h3 id="vp-title" class="text-sm font-bold text-slate-900 truncate">Post Details</h3>
+                </div>
+                <button onclick="closeModal('viewer-post-modal')" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <span id="vp-date" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold"></span>
+                    <span id="vp-status" class="px-2.5 py-1 rounded-lg border font-semibold"></span>
+                    <span id="vp-pillar" class="px-2.5 py-1 rounded-lg bg-iita-50 text-iita-700 font-semibold"></span>
+                    <span id="vp-platforms" class="flex items-center gap-1.5 ml-auto text-sm"></span>
+                </div>
+                <div id="vp-flyer-box" class="hidden rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+                    <img id="vp-flyer-img" src="" alt="Training Flyer" class="w-full max-h-72 object-contain bg-slate-50">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Caption &amp; Links</label>
+                    <div id="vp-caption" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-800 whitespace-pre-line leading-relaxed"></div>
+                </div>
+                <div id="vp-notes-box" class="hidden">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Media Notes</label>
+                    <p id="vp-notes" class="text-xs text-slate-600 bg-amber-50/70 border border-amber-200 rounded-xl px-3 py-2"></p>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+                    <button onclick="copyText(document.getElementById('vp-caption').textContent, 'Caption copied!')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold flex items-center gap-1.5">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>Copy Caption
+                    </button>
+                    <button id="vp-preview-btn" class="px-4 py-2 rounded-xl bg-iita-700 hover:bg-iita-800 text-white text-xs font-semibold flex items-center gap-1.5">
+                        <i data-lucide="eye" class="w-3.5 h-3.5"></i>Open in Post Previewer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL: ADD / EDIT TRAINING POST + FLYER UPLOAD (ADMIN ONLY)         -->
+    <!-- =================================================================== -->
+    <div id="post-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+                <h3 id="post-modal-title" class="text-base font-bold text-iita-700">Schedule 2027 Training Post</h3>
+                <button onclick="closeModal('post-modal')" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="post-form" onsubmit="handleSavePost(event)" class="p-6 overflow-y-auto space-y-4">
+                <input type="hidden" id="post-id">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Training / Post Title *</label>
+                        <input id="post-title" type="text" required placeholder="e.g., Climate-Smart Agriculture Masterclass (Stage 1 Teaser)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-iita-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Content Pillar</label>
+                        <select id="post-pillar" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-iita-600">
+                            <option value="Flagship Training Promos">Flagship Training Promos</option>
+                            <option value="Training Nuggets">Training Nuggets</option>
+                            <option value="Fellowships & Alumni">Fellowships &amp; Alumni</option>
+                            <option value="Short-Form Video & BTS">Short-Form Video &amp; BTS</option>
+                            <option value="Institutional Milestones">Institutional Milestones</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Publish Date</label>
+                        <input id="post-date" type="date" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-iita-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Workflow Status</label>
+                        <select id="post-status" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-iita-600">
+                            <option value="Idea">Idea</option>
+                            <option value="Graphics Needed">Graphics Needed</option>
+                            <option value="Pending Review">Pending Review</option>
+                            <option value="Ready to Post">Ready to Post</option>
+                            <option value="Published">Published</option>
+                        </select>
+                    </div>
+                    <div class="flex items-end pb-1.5">
+                        <label class="inline-flex items-center gap-2 text-xs font-semibold text-emerald-800 cursor-pointer bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-xl w-full">
+                            <input id="post-evergreen" type="checkbox" class="rounded text-emerald-700 focus:ring-emerald-600">
+                            <span>Save in Evergreen Bank</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Target Channels *</label>
+                    <div class="flex flex-wrap gap-3">
+                        <label class="inline-flex items-center gap-1.5 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="post-platforms" value="LinkedIn" checked class="rounded text-iita-700"> LinkedIn</label>
+                        <label class="inline-flex items-center gap-1.5 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="post-platforms" value="Instagram" class="rounded text-iita-700"> Instagram</label>
+                        <label class="inline-flex items-center gap-1.5 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="post-platforms" value="X" class="rounded text-iita-700"> X</label>
+                        <label class="inline-flex items-center gap-1.5 text-xs text-slate-700 cursor-pointer"><input type="checkbox" name="post-platforms" value="Facebook" class="rounded text-iita-700"> Facebook</label>
+                    </div>
+                </div>
+
+                <!-- Dedicated Training Flyer Upload -->
+                <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-bold text-iita-700">Training Flyer Upload</label>
+                        <span class="text-[10px] text-slate-500">Auto-compressed (max 900px)</span>
+                    </div>
+                    <div id="modal-flyer-dropzone"
+                         ondragover="event.preventDefault(); this.classList.add('border-iita-600','bg-iita-50');"
+                         ondragleave="this.classList.remove('border-iita-600','bg-iita-50');"
+                         ondrop="handleModalFlyerDrop(event)"
+                         onclick="document.getElementById('modal-flyer-input').click()"
+                         class="border-2 border-dashed border-slate-300 rounded-xl p-5 text-center bg-white hover:border-iita-600 hover:bg-iita-50/40 transition-colors cursor-pointer">
+                        <i data-lucide="upload-cloud" class="w-7 h-7 text-iita-700 mx-auto mb-1"></i>
+                        <p class="text-xs font-semibold text-slate-700">Drag &amp; drop training flyer here, or click to upload</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Supports JPG, PNG, WebP</p>
+                        <input type="file" id="modal-flyer-input" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="handleModalFlyerSelect(event)">
+                    </div>
+
+                    <div id="modal-flyer-preview-card" class="hidden bg-white rounded-xl border border-slate-200 p-3 flex items-start gap-3">
+                        <img id="modal-flyer-img" src="" alt="Training Flyer" class="w-24 h-24 rounded-lg object-cover border border-slate-200 shrink-0 bg-slate-100">
+                        <div class="flex-1 min-w-0 space-y-2">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span id="modal-flyer-aspect" class="text-[10px] font-bold bg-iita-100 text-iita-800 px-2 py-0.5 rounded-full">1:1</span>
+                                <span id="modal-flyer-dims" class="text-[10px] font-medium text-slate-500">900 × 900 px</span>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="document.getElementById('modal-flyer-input').click()" class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg">Replace</button>
+                                <button type="button" onclick="removeModalFlyer()" class="px-2.5 py-1 text-[11px] font-semibold bg-red-50 hover:bg-red-100 text-red-600 rounded-lg">Remove</button>
+                                <button type="button" onclick="openModalInPreviewer()" class="px-2.5 py-1 text-[11px] font-semibold bg-iita-700 hover:bg-iita-800 text-white rounded-lg">Open in Previewer</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Media Notes (Optional)</label>
+                        <input id="post-media-notes" type="text" placeholder="e.g., Needs 4:5 IG crop, add QR code for registration" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-iita-600">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Caption Draft</label>
+                    <textarea id="post-caption" rows="4" placeholder="Write or paste your caption..." class="w-full rounded-xl border border-slate-300 p-3 text-xs focus:outline-none focus:ring-2 focus:ring-iita-600"></textarea>
+                </div>
+
+                <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                    <button type="button" id="btn-delete-post" onclick="handleDeletePost()" class="hidden text-xs font-semibold text-red-600 hover:text-red-700 px-3 py-2 rounded-lg hover:bg-red-50">Delete Post</button>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" onclick="closeModal('post-modal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">Cancel</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-iita-700 hover:bg-iita-800 text-white text-xs font-semibold shadow-xs">Save Training Post</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL: WORKSPACE, ADMIN SECURITY & SELF-HOSTING SETTINGS            -->
+    <!-- =================================================================== -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+                <h3 class="text-base font-bold text-iita-700 flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-iitaOrange-600"></i>Admin Workspace Settings</h3>
+                <button onclick="closeModal('settings-modal')" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="handleSaveSettings(event)" class="p-6 overflow-y-auto space-y-5">
+                <!-- 1. Custom Site Logo -->
+                <div class="bg-slate-50 rounded-xl border border-slate-200 p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-bold text-iita-700">Custom Site Logo</label>
+                        <span class="text-[10px] text-slate-500">PNG, JPG, WebP, SVG</span>
+                    </div>
+                    <div onclick="document.getElementById('settings-logo-input').click()"
+                         class="bg-white rounded-xl border-2 border-dashed border-slate-300 hover:border-iita-600 p-3 flex flex-col items-center justify-center min-h-[72px] cursor-pointer transition-colors">
+                        <img id="settings-logo-preview" src="" alt="Custom Site Logo Preview" style="display: none; object-fit: contain; max-height: 54px; width: 100%;">
+                        <div id="settings-logo-default" class="text-center">
+                            <span class="text-xs font-semibold text-iita-700">Default IITA | CGIAR CDO Logo Active</span>
+                            <p class="text-[10px] text-slate-400 mt-0.5">Click here to upload a custom logo</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-slate-300 hover:border-iita-600 text-xs font-semibold text-slate-700 cursor-pointer">
+                            <i data-lucide="upload-cloud" class="w-3.5 h-3.5 text-iitaOrange-600"></i>
+                            <span>Upload Custom Logo</span>
+                            <input type="file" id="settings-logo-input" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
+                        </label>
+                        <button type="button" onclick="resetCustomLogo()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-600">Reset Default</button>
+                    </div>
+                </div>
+
+                <!-- 2. Branding & Handles -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Branding &amp; Official Handles</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">App Name</label>
+                            <input id="set-app-name" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-iita-600">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Institution Name</label>
+                            <input id="set-inst-name" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-iita-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">LinkedIn Handle</label>
+                            <input id="set-li-handle" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Instagram Handle</label>
+                            <input id="set-ig-handle" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">X Handle</label>
+                            <input id="set-x-handle" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Facebook Page</label>
+                            <input id="set-fb-handle" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Admin Access & Security -->
+                <div class="bg-amber-50/70 rounded-xl border border-amber-200 p-4 space-y-3">
+                    <h4 class="text-xs font-bold text-amber-900 flex items-center gap-1.5"><i data-lucide="shield-alert" class="w-4 h-4 text-amber-600"></i>Admin Access &amp; Security</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Admin Username</label>
+                            <input id="set-admin-user" type="text" required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-700 mb-1">New Password (leave blank to keep)</label>
+                            <input id="set-admin-pass" type="password" placeholder="••••••••" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Self-Hosting & Data Backup -->
+                <div class="bg-iita-50/60 rounded-xl border border-iita-200 p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-bold text-iita-800 flex items-center gap-1.5"><i data-lucide="database" class="w-4 h-4 text-iita-700"></i>Self-Hosting &amp; Data</h4>
+                        <span id="settings-storage-badge" class="text-[10px] font-bold bg-white text-iita-700 px-2 py-0.5 rounded-full border border-iita-200">Browser Storage</span>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-700 mb-1">Optional Gemini API Key (for GitHub Pages / Netlify self-hosting)</label>
+                        <input id="set-gemini-key" type="password" placeholder="AIzaSy... (Leave blank inside Gemini Canvas)" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs">
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <button type="button" onclick="exportAllDataJson()" class="flex-1 bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5">
+                            <i data-lucide="download" class="w-3.5 h-3.5 text-iita-700"></i>Export All Data (.json)
+                        </button>
+                        <label class="flex-1 bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i data-lucide="upload" class="w-3.5 h-3.5 text-iitaOrange-600"></i>Import Backup (.json)
+                            <input type="file" id="import-json-input" accept="application/json" class="hidden" onchange="importAllDataJson(event)">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                    <button type="button" onclick="closeModal('settings-modal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-iita-700 hover:bg-iita-800 text-white text-xs font-semibold">Save Settings</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL: EDIT QUICK-LAUNCH DOCK (ADMIN ONLY)                          -->
+    <!-- =================================================================== -->
+    <div id="dock-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+                <h3 class="text-base font-bold text-iita-700">Edit Quick-Launch Dock</h3>
+                <button onclick="closeModal('dock-modal')" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="handleSaveDock(event)" class="p-6 space-y-3">
+                <div id="dock-edit-fields" class="space-y-3 max-h-72 overflow-y-auto pr-1"></div>
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeModal('dock-modal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-iita-700 hover:bg-iita-800 text-white text-xs font-semibold">Save Dock Links</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL: ADD / EDIT VAULT CARD (ADMIN ONLY)                           -->
+    <!-- =================================================================== -->
+    <div id="vault-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+                <h3 id="vault-modal-title" class="text-base font-bold text-iita-700">Add Vault Card</h3>
+                <button onclick="closeModal('vault-modal')" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="handleSaveVault(event)" class="p-6 space-y-4">
+                <input type="hidden" id="vault-id">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Card Title *</label>
+                        <input id="vault-title" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Category</label>
+                        <select id="vault-category" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                            <option value="Boilerplate">Boilerplate</option>
+                            <option value="Hashtag Set">Hashtag Set</option>
+                            <option value="Partner Checklist">Partner Checklist</option>
+                            <option value="Editorial Guardrails">Editorial Guardrails</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Content *</label>
+                    <textarea id="vault-content" rows="5" required class="w-full rounded-xl border border-slate-300 p-3 text-xs"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                    <button type="button" onclick="closeModal('vault-modal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-iita-700 hover:bg-iita-800 text-white text-xs font-semibold">Save Card</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hidden Quick-Upload Input for Kanban & Evergreen Cards -->
+    <input type="file" id="quick-card-flyer-input" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="handleQuickCardFlyerUpload(event)">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- =================================================================== -->
+    <!-- APPLICATION LOGIC                                                   -->
+    <!-- =================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // -------------------------------------------------------------------
+        // 1. CONSTANTS, STORAGE KEYS & DEFAULT STATE
+        // -------------------------------------------------------------------
+        const EXTERNAL_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyBkxW6DgipH2j8A65VVfC1xSbWqTW7Jl-Q",
+            authDomain: "iita-social-command-center.firebaseapp.com",
+            projectId: "iita-social-command-center",
+            storageBucket: "iita-social-command-center.firebasestorage.app",
+            messagingSenderId: "1011379330260",
+            appId: "1:1011379330260:web:fc1b21e2839f949ad5ef41"
+        };
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'iita-cdo-hub';
+        const LS_KEY = 'iita_cdo_command_center_v2';
+        const LS_GEMINI_KEY = 'iita_cdo_gemini_api_key';
+        const SESSION_ADMIN_KEY = 'iita_cdo_admin_session';
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let storageMode = 'Browser Storage (localStorage)';
+
+        const DEFAULT_SETTINGS = {
+            appName: 'IITA-CDO Social Media Command Center',
+            instName: 'International Institute of Tropical Agriculture — Capacity Development Office',
+            logoUrl: '',
+            adminUser: 'admin',
+            adminPassHash: '', // Computed on boot for 'IITA-CDO-2027'
+            handles: {
+                LinkedIn: 'IITA Capacity Development Office (IITA-CDO)',
+                Instagram: '@iita_cdo',
+                X: '@IITA_CDO',
+                Facebook: 'IITA Capacity Development Office'
+            },
+            dock: [
+                { name: 'LinkedIn Admin', url: 'https://www.linkedin.com', icon: 'fa-brands fa-linkedin' },
+                { name: 'Meta Business', url: 'https://business.facebook.com', icon: 'fa-brands fa-meta' },
+                { name: 'X (@IITA_CDO)', url: 'https://x.com/IITA_CDO', icon: 'fa-brands fa-x-twitter' },
+                { name: 'YouTube Studio', url: 'https://studio.youtube.com', icon: 'fa-brands fa-youtube' }
+            ]
+        };
+
+        const state = {
+            isAdmin: false,
+            settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
+            pendingLogoUrl: '',
+            posts: [],
+            vault: [],
+            metrics2027: [],
+            calendarView: 'month',
+            currentMonth: new Date(2027, 0, 1),
+            modalFlyer: null,
+            captionFlyer: null,
+            quickUploadPostId: null,
+            preview: {
+                platform: 'LinkedIn',
+                aspect: 'aspect-square',
+                imageUrl: null,
+                imageMeta: null,
+                loadedPostId: null
+            },
+            charts: { li2026: null, ch2026: null, live2027: null }
+        };
+
+        const platformIcons = {
+            LinkedIn: '<i class="fa-brands fa-linkedin text-blue-700" title="LinkedIn"></i>',
+            Instagram: '<i class="fa-brands fa-instagram text-pink-600" title="Instagram"></i>',
+            X: '<i class="fa-brands fa-x-twitter text-slate-900" title="X"></i>',
+            Facebook: '<i class="fa-brands fa-facebook text-blue-600" title="Facebook"></i>'
+        };
+
+        const statusColors = {
+            'Idea': 'bg-slate-100 text-slate-700 border-slate-200',
+            'Graphics Needed': 'bg-amber-50 text-amber-800 border-amber-200',
+            'Pending Review': 'bg-blue-50 text-blue-800 border-blue-200',
+            'Ready to Post': 'bg-emerald-50 text-emerald-800 border-emerald-200',
+            'Published': 'bg-iita-100 text-iita-800 border-iita-200'
+        };
+
+        function getStarterPosts() {
+            return [
+                {
+                    id: 'post-1',
+                    title: 'Climate-Smart Agriculture Masterclass (Stage 1 Teaser)',
+                    pillar: 'Flagship Training Promos',
+                    date: '2027-01-11',
+                    status: 'Ready to Post',
+                    evergreen: false,
+                    platforms: ['LinkedIn', 'X', 'Instagram'],
+                    caption: 'Climate change is reshaping African agriculture. Join IITA-CDO for our 2027 Climate-Smart Agriculture Masterclass and build practical resilience strategies. Registration opens next week! #IITA #IITACDO #ClimateSmartAgriculture',
+                    mediaNotes: 'Use 3-stage campaign template'
+                },
+                {
+                    id: 'post-2',
+                    title: 'Training Nuggets: 5 Power BI Shortcuts for Ag Data',
+                    pillar: 'Training Nuggets',
+                    date: '2027-01-13',
+                    status: 'Pending Review',
+                    evergreen: true,
+                    platforms: ['LinkedIn', 'Instagram'],
+                    caption: 'Swipe through 5 practical Power BI shortcuts from our IITA-CDO Research Data Management workshop to turn field survey spreadsheets into executive dashboards. #PowerBI #IITACDO #CapacityDevelopment',
+                    mediaNotes: '6-slide PDF Document Carousel'
+                },
+                {
+                    id: 'post-3',
+                    title: 'Fellows in Focus: MSc Soil Science (#Soils4Liberia)',
+                    pillar: 'Fellowships & Alumni',
+                    date: '2027-01-15',
+                    status: 'Graphics Needed',
+                    evergreen: true,
+                    platforms: ['LinkedIn', 'Instagram', 'Facebook'],
+                    caption: 'Meet our Graduate Research Fellows transforming soil health across West Africa through the #Soils4Liberia fellowship at IITA. #HumansOfCDO #YouthInAg #IITA',
+                    mediaNotes: 'Portrait photo + quote card'
+                },
+                {
+                    id: 'post-4',
+                    title: '25-Sec Facilitator Clip: Statement of Purpose Tips',
+                    pillar: 'Short-Form Video & BTS',
+                    date: '2027-01-22',
+                    status: 'Idea',
+                    evergreen: true,
+                    platforms: ['Instagram', 'Facebook', 'X'],
+                    caption: 'Applying for a 2027 graduate fellowship? Watch this 25-second tip on the #1 mistake reviewers spot in Statements of Purpose. #IITACDO #YouthInAg',
+                    mediaNotes: 'Burned-in captions, 3-second hook'
+                },
+                {
+                    id: 'post-5',
+                    title: 'IITA–Rome Business School Agribusiness Bootcamp Recap',
+                    pillar: 'Institutional Milestones',
+                    date: '2027-01-25',
+                    status: 'Published',
+                    evergreen: false,
+                    platforms: ['LinkedIn', 'X', 'Facebook'],
+                    caption: 'We just concluded another high-impact Agribusiness Innovation Bootcamp in partnership with Rome Business School and CGIAR CapSha! #IITA #Agribusiness #CapSha',
+                    mediaNotes: 'Tag IITA HQ & Rome Business School within 1 hr'
+                },
+                {
+                    id: 'post-6',
+                    title: 'Agribusiness Innovation & Enterprise Training (Final Call)',
+                    pillar: 'Flagship Training Promos',
+                    date: '2027-01-29',
+                    status: 'Ready to Post',
+                    evergreen: false,
+                    platforms: ['LinkedIn', 'X', 'Instagram', 'Facebook'],
+                    caption: '48 Hours Left! Turn your agricultural ideas into viable enterprise opportunities. Register now for the IITA-CDO Agribusiness Innovation Training. #IITACDO #Agribusiness',
+                    mediaNotes: '48-hr countdown sticker for IG/FB Stories'
+                }
+            ];
+        }
+
+        function getStarterVault() {
+            return [
+                {
+                    id: 'vault-1',
+                    title: 'Official IITA-CDO Boilerplate',
+                    category: 'Boilerplate',
+                    content: 'The Capacity Development Office (CDO) at the International Institute of Tropical Agriculture (IITA) empowers agricultural researchers, youth, and agribusiness leaders across Africa through world-class trainings, fellowships, and institutional partnerships.'
+                },
+                {
+                    id: 'vault-2',
+                    title: 'Partner Tagging Checklist',
+                    category: 'Partner Checklist',
+                    content: 'Tag within 1 hour of publishing:\n• @IITA_CGIAR (IITA HQ)\n• CGIAR Capacity Sharing Accelerator (CapSha)\n• Rome Business School Nigeria\n• Lead Facilitators & Guest Trainers\n• Alumni / NYSC Cohort Representatives'
+                },
+                {
+                    id: 'vault-3',
+                    title: 'Core Institutional Hashtags',
+                    category: 'Hashtag Set',
+                    content: '#IITA #IITACDO #CapacityDevelopment #AgricultureInAfrica'
+                },
+                {
+                    id: 'vault-4',
+                    title: 'Training & Climate Hashtags',
+                    category: 'Hashtag Set',
+                    content: '#ClimateSmartAgriculture #Agribusiness #PowerBI #CapSha'
+                },
+                {
+                    id: 'vault-5',
+                    title: 'Youth & Community Hashtags',
+                    category: 'Hashtag Set',
+                    content: '#HumansOfCDO #Soils4Liberia #YouthInAg'
+                },
+                {
+                    id: 'vault-6',
+                    title: '2027 Editorial Guardrails',
+                    category: 'Editorial Guardrails',
+                    content: '1. Avoid generic "Happy New Month" filler posts (lowest 2026 ROI).\n2. Prioritize "Training Nuggets" PDF Carousels on LinkedIn (97.9% ER in 2026).\n3. Run 3-stage campaign funnels (Teaser -> Registration -> 48h Final Call) with UTM links.\n4. Edit X videos to 20–30s with burned-in captions and an immediate 3s hook.'
+                }
+            ];
+        }
+
+        // -------------------------------------------------------------------
+        // 2. SHA-256 HASHING & ADMIN AUTHENTICATION
+        // -------------------------------------------------------------------
+        async function sha256(text) {
+            try {
+                if (window.crypto && window.crypto.subtle) {
+                    const data = new TextEncoder().encode(text);
+                    const hashBuffer = await window.crypto.subtle.digest('SHA-256', data);
+                    return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+                }
+            } catch (e) { /* fallback below */ }
+            let h = 0x811c9dc5;
+            for (let i = 0; i < text.length; i++) {
+                h ^= text.charCodeAt(i);
+                h = Math.imul(h, 0x01000193);
+            }
+            return 'fb-' + (h >>> 0).toString(16);
+        }
+
+        function updateAuthUI() {
+            document.body.classList.toggle('admin-mode', state.isAdmin);
+            document.body.classList.toggle('viewer-mode', !state.isAdmin);
+
+            const badge = document.getElementById('sidebar-mode-badge');
+            if (state.isAdmin) {
+                badge.className = 'inline-flex items-center gap-1.5 font-bold text-emerald-300';
+                badge.innerHTML = '<i data-lucide="shield-check" class="w-3.5 h-3.5"></i><span>Admin Mode Active</span>';
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 font-bold text-amber-300';
+                badge.innerHTML = '<i data-lucide="lock" class="w-3.5 h-3.5"></i><span>Viewer Mode (Read-Only)</span>';
+            }
+
+            const chartWrap = document.getElementById('live-chart-wrapper');
+            if (chartWrap) {
+                chartWrap.className = state.isAdmin
+                    ? 'lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3'
+                    : 'lg:col-span-12 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3';
+            }
+
+            renderCalendar();
+            renderVault();
+            render2027Tracker();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function requireAdmin() {
+            if (state.isAdmin) return true;
+            openAdminLoginModal();
+            showToast('Admin login required for editing.', 'error');
+            return false;
+        }
+
+        window.openAdminLoginModal = function() {
+            document.getElementById('login-error-box').classList.add('hidden');
+            document.getElementById('login-username').value = '';
+            document.getElementById('login-password').value = '';
+            document.getElementById('admin-login-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('login-username').focus(), 50);
+        };
+
+        window.togglePasswordVisibility = function(inputId, btn) {
+            const inp = document.getElementById(inputId);
+            const isPass = inp.type === 'password';
+            inp.type = isPass ? 'text' : 'password';
+            btn.innerHTML = isPass ? '<i data-lucide="eye-off" class="w-4 h-4"></i>' : '<i data-lucide="eye" class="w-4 h-4"></i>';
+            if (window.lucide) lucide.createIcons();
+        };
+
+        window.handleAdminLogin = async function(e) {
+            e.preventDefault();
+            const user = document.getElementById('login-username').value.trim();
+            const pass = document.getElementById('login-password').value;
+            const errBox = document.getElementById('login-error-box');
+
+            const enteredHash = await sha256(pass);
+            const expectedUser = state.settings.adminUser || 'admin';
+            const expectedHash = state.settings.adminPassHash || await sha256('IITA-CDO-2027');
+
+            if (user === expectedUser && enteredHash === expectedHash) {
+                state.isAdmin = true;
+                try { sessionStorage.setItem(SESSION_ADMIN_KEY, '1'); } catch (e) {}
+                closeModal('admin-login-modal');
+                updateAuthUI();
+                showToast('Welcome back, Admin! Editing unlocked.');
+            } else {
+                errBox.textContent = 'Invalid username or password. Please try again.';
+                errBox.classList.remove('hidden');
+            }
+        };
+
+        window.logoutAdmin = function() {
+            state.isAdmin = false;
+            try { sessionStorage.removeItem(SESSION_ADMIN_KEY); } catch (e) {}
+            updateAuthUI();
+            showToast('Locked! Returned to Read-Only Viewer Mode.');
+        };
+
+        // -------------------------------------------------------------------
+        // 3. DATA PERSISTENCE (FIREBASE CLOUD + LOCALSTORAGE FALLBACK)
+        // -------------------------------------------------------------------
+        function getUserCol(name) { return collection(db, 'artifacts', appId, 'users', currentUser.uid, name); }
+        function getUserDoc(name, id) { return doc(db, 'artifacts', appId, 'users', currentUser.uid, name, id); }
+
+        function saveToLocalStorage() {
+            try {
+                const payload = {
+                    settings: state.settings,
+                    posts: state.posts,
+                    vault: state.vault,
+                    metrics2027: state.metrics2027
+                };
+                localStorage.setItem(LS_KEY, JSON.stringify(payload));
+            } catch (err) {
+                console.warn('localStorage save warning:', err);
+            }
+        }
+
+        function loadFromLocalStorage() {
+            try {
+                const raw = localStorage.getItem(LS_KEY);
+                if (!raw) return false;
+                const parsed = JSON.parse(raw);
+                if (parsed.settings) {
+                    state.settings = {
+                        ...DEFAULT_SETTINGS,
+                        ...parsed.settings,
+                        handles: { ...DEFAULT_SETTINGS.handles, ...(parsed.settings.handles || {}) }
+                    };
+                }
+                if (Array.isArray(parsed.posts)) state.posts = parsed.posts;
+                if (Array.isArray(parsed.vault)) state.vault = parsed.vault;
+                if (Array.isArray(parsed.metrics2027)) state.metrics2027 = parsed.metrics2027;
+                return true;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        function updateStorageBadges() {
+            document.getElementById('sync-status').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span><span class="truncate">${escapeHtml(storageMode)}</span>`;
+            const badge = document.getElementById('settings-storage-badge');
+            if (badge) badge.textContent = storageMode;
+        }
+
+        function resolveFirebaseConfig() {
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                return JSON.parse(__firebase_config);
+            }
+            if (EXTERNAL_FIREBASE_CONFIG && EXTERNAL_FIREBASE_CONFIG.apiKey && EXTERNAL_FIREBASE_CONFIG.projectId) {
+                return EXTERNAL_FIREBASE_CONFIG;
+            }
+            return null;
+        }
+
+        async function initApp() {
+            DEFAULT_SETTINGS.adminPassHash = await sha256('IITA-CDO-2027');
+            state.settings.adminPassHash = DEFAULT_SETTINGS.adminPassHash;
+
+            try {
+                if (sessionStorage.getItem(SESSION_ADMIN_KEY) === '1') {
+                    state.isAdmin = true;
+                }
+            } catch (e) {}
+
+            try {
+                const cfg = resolveFirebaseConfig();
+                if (cfg) {
+                    const app = initializeApp(cfg);
+                    db = getFirestore(app);
+                    auth = getAuth(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    currentUser = auth.currentUser;
+                    if (currentUser) {
+                        storageMode = 'Cloud Synced (Firebase)';
+                        updateStorageBadges();
+                        subscribeToFirestore();
+                        updateAuthUI();
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.warn('Using Browser Storage (localStorage):', err);
+            }
+
+            storageMode = 'Browser Storage (localStorage)';
+            updateStorageBadges();
+            const loaded = loadFromLocalStorage();
+            if (!loaded) {
+                state.posts = getStarterPosts();
+                state.vault = getStarterVault();
+                state.metrics2027 = [
+                    { id: 'm-1', month: 'Jan 2027', platform: 'LinkedIn', views: 14200, eng: 2150, utm: 340 },
+                    { id: 'm-2', month: 'Jan 2027', platform: 'Instagram', views: 3800, eng: 290, utm: 85 }
+                ];
+                saveToLocalStorage();
+            }
+            applySettingsUI();
+            populatePreviewPostSelect();
+            renderPostPreview();
+            updateAuthUI();
+        }
+
+        function subscribeToFirestore() {
+            let seededPosts = false;
+            let seededVault = false;
+
+            onSnapshot(getUserDoc('settings', 'workspace'), (snap) => {
+                if (snap.exists()) {
+                    const d = snap.data();
+                    state.settings = {
+                        ...DEFAULT_SETTINGS,
+                        ...d,
+                        handles: { ...DEFAULT_SETTINGS.handles, ...(d.handles || {}) }
+                    };
+                }
+                applySettingsUI();
+                renderPostPreview();
+            }, (err) => console.error(err));
+
+            onSnapshot(getUserCol('posts2027'), async (snap) => {
+                if (snap.empty && !seededPosts) {
+                    seededPosts = true;
+                    for (const p of getStarterPosts()) {
+                        const { id, ...rest } = p;
+                        await addDoc(getUserCol('posts2027'), rest);
+                    }
+                    return;
+                }
+                state.posts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                state.posts.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+                renderCalendar();
+                populatePreviewPostSelect();
+            }, (err) => console.error(err));
+
+            onSnapshot(getUserCol('vault'), async (snap) => {
+                if (snap.empty && !seededVault) {
+                    seededVault = true;
+                    for (const v of getStarterVault()) {
+                        const { id, ...rest } = v;
+                        await addDoc(getUserCol('vault'), rest);
+                    }
+                    return;
+                }
+                state.vault = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderVault();
+            }, (err) => console.error(err));
+
+            onSnapshot(getUserCol('metrics2027'), (snap) => {
+                state.metrics2027 = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                render2027Tracker();
+            }, (err) => console.error(err));
+        }
+
+        window.exportAllDataJson = function() {
+            if (!requireAdmin()) return;
+            const exportObj = {
+                exportedAt: new Date().toISOString(),
+                app: 'IITA-CDO Social Media Command Center',
+                settings: state.settings,
+                posts: state.posts,
+                vault: state.vault,
+                metrics2027: state.metrics2027
+            };
+            const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `iita-cdo-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup exported (.json)!');
+        };
+
+        window.importAllDataJson = function(e) {
+            if (!requireAdmin()) return;
+            const file = e.target.files[0];
+            e.target.value = '';
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (ev) => {
+                try {
+                    const data = JSON.parse(ev.target.result);
+                    if (data.settings) state.settings = { ...DEFAULT_SETTINGS, ...data.settings };
+                    if (Array.isArray(data.posts)) state.posts = data.posts;
+                    if (Array.isArray(data.vault)) state.vault = data.vault;
+                    if (Array.isArray(data.metrics2027)) state.metrics2027 = data.metrics2027;
+
+                    saveToLocalStorage();
+                    if (currentUser && db) {
+                        await setDoc(getUserDoc('settings', 'workspace'), state.settings, { merge: true });
+                    }
+                    applySettingsUI();
+                    renderCalendar();
+                    renderVault();
+                    render2027Tracker();
+                    populatePreviewPostSelect();
+                    showToast('Backup restored successfully!');
+                } catch (err) {
+                    showToast('Invalid JSON backup file.', 'error');
+                }
+            };
+            reader.readAsText(file);
+        };
+
+        // -------------------------------------------------------------------
+        // 4. UTILITIES (TOAST, COPY, ESCAPE, CANVAS COMPRESSION)
+        // -------------------------------------------------------------------
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        window.showToast = function(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const bg = type === 'error' ? 'bg-red-600' : 'bg-iita-700';
+            el.className = `${bg} text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 pointer-events-auto transition-all`;
+            el.innerHTML = `<span>${escapeHtml(message)}</span>`;
+            container.appendChild(el);
+            setTimeout(() => { el.classList.add('opacity-0'); setTimeout(() => el.remove(), 300); }, 2800);
+        };
+
+        window.copyText = function(text, msg = 'Copied to clipboard!') {
+            if (!text) return showToast('Nothing to copy.', 'error');
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); showToast(msg); }
+            catch (e) { showToast('Copy failed.', 'error'); }
+            document.body.removeChild(ta);
+        };
+
+        function optimizeFlyerImage(file) {
+            return new Promise((resolve, reject) => {
+                if (!file || !file.type.startsWith('image/')) return reject(new Error('Please select a JPG, PNG, or WebP image.'));
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Failed to read image.'));
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Invalid image file.'));
+                    img.onload = () => {
+                        const maxDim = 900;
+                        let w = img.naturalWidth, h = img.naturalHeight;
+                        if (w > maxDim || h > maxDim) {
+                            if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w; canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.fillRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+
+                        const r = w / h;
+                        let aspectLabel = r > 1 ? 'Landscape' : 'Portrait';
+                        if (Math.abs(r - 1) < 0.08) aspectLabel = '1:1 Square';
+                        else if (Math.abs(r - 0.8) < 0.08) aspectLabel = '4:5 Portrait';
+                        else if (Math.abs(r - 1.777) < 0.12) aspectLabel = '16:9 Wide';
+
+                        resolve({ dataUrl, width: w, height: h, aspectLabel });
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // -------------------------------------------------------------------
+        // 5. NAVIGATION, SETTINGS, LOGO & QUICK-LAUNCH DOCK
+        // -------------------------------------------------------------------
+        const tabMeta = {
+            calendar: ['Content Calendar & Evergreen Bank', 'Plan 2027 campaigns, inspect training flyers, and prevent posting blackouts.'],
+            captions: ['AI Caption & Platform Adapter + UTM Builder', 'Draft tailored captions for all 4 channels with automatic UTM tracking links.'],
+            previewer: ['Post Previewer', 'Inspect training flyers and captions across LinkedIn, Instagram, X, and Facebook.'],
+            vault: ['Brand & Hashtag Vault', 'One-click access to IITA-CDO boilerplates, partner tags, and 2027 guardrails.'],
+            responder: ['Comment Responder', 'Draft polite, on-brand institutional replies to public comments and DMs.'],
+            impact: ['2026–2027 Impact & KPI Dashboard', 'Track verified 2026 baselines against 2027 growth targets and UTM clicks.']
+        };
+
+        window.switchTab = function(tab) {
+            document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById('tab-' + tab).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                const active = b.dataset.tab === tab;
+                b.className = active
+                    ? 'nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white/15 text-white shadow-xs'
+                    : 'nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-iita-100 hover:bg-white/10 transition-all';
+            });
+
+            document.getElementById('page-title').textContent = tabMeta[tab][0];
+            document.getElementById('page-subtitle').textContent = tabMeta[tab][1];
+            toggleMobileSidebar(false);
+
+            if (tab === 'previewer') { populatePreviewPostSelect(); renderPostPreview(); }
+            if (tab === 'impact') { render2026Charts(); render2027Tracker(); }
+        };
+
+        window.toggleMobileSidebar = function(open) {
+            const sb = document.getElementById('sidebar');
+            const bd = document.getElementById('sidebar-backdrop');
+            if (open) { sb.classList.remove('-translate-x-full'); bd.classList.remove('hidden'); }
+            else { sb.classList.add('-translate-x-full'); bd.classList.add('hidden'); }
+        };
+
+        window.closeModal = function(id) {
+            document.getElementById(id).classList.add('hidden');
+        };
+
+        function applySettingsUI() {
+            document.title = state.settings.appName;
+            document.getElementById('sidebar-app-name').textContent = state.settings.appName;
+            document.getElementById('sidebar-inst-name').textContent = state.settings.instName;
+
+            const logoImg = document.getElementById('sidebar-logo-img');
+            const logoDefault = document.getElementById('sidebar-logo-default');
+            if (state.settings.logoUrl) {
+                logoImg.src = state.settings.logoUrl;
+                logoImg.style.display = 'block';
+                logoDefault.style.display = 'none';
+            } else {
+                logoImg.src = '';
+                logoImg.style.display = 'none';
+                logoDefault.style.display = 'flex';
+            }
+            renderQuickLaunchDock();
+        }
+
+        function renderQuickLaunchDock() {
+            const dock = document.getElementById('quick-launch-dock');
+            dock.innerHTML = (state.settings.dock || []).map(item => `
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-medium text-white transition-colors truncate">
+                    <i class="${escapeHtml(item.icon || 'fa-solid fa-arrow-up-right-from-square')} text-gold-500 shrink-0"></i>
+                    <span class="truncate">${escapeHtml(item.name)}</span>
+                </a>
+            `).join('');
+        }
+
+        window.openSettingsModal = function() {
+            if (!requireAdmin()) return;
+            document.getElementById('set-app-name').value = state.settings.appName;
+            document.getElementById('set-inst-name').value = state.settings.instName;
+            document.getElementById('set-li-handle').value = state.settings.handles.LinkedIn;
+            document.getElementById('set-ig-handle').value = state.settings.handles.Instagram;
+            document.getElementById('set-x-handle').value = state.settings.handles.X;
+            document.getElementById('set-fb-handle').value = state.settings.handles.Facebook;
+            document.getElementById('set-admin-user').value = state.settings.adminUser || 'admin';
+            document.getElementById('set-admin-pass').value = '';
+            try { document.getElementById('set-gemini-key').value = localStorage.getItem(LS_GEMINI_KEY) || ''; } catch (e) {}
+
+            state.pendingLogoUrl = state.settings.logoUrl || '';
+            updateSettingsLogoPreview();
+            updateStorageBadges();
+            document.getElementById('settings-modal').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        };
+
+        function updateSettingsLogoPreview() {
+            const img = document.getElementById('settings-logo-preview');
+            const def = document.getElementById('settings-logo-default');
+            if (state.pendingLogoUrl) {
+                img.src = state.pendingLogoUrl;
+                img.style.display = 'block';
+                def.style.display = 'none';
+            } else {
+                img.src = '';
+                img.style.display = 'none';
+                def.style.display = 'block';
+            }
+        }
+
+        function processCustomLogoFile(file) {
+            return new Promise((resolve, reject) => {
+                if (!file || !file.type.startsWith('image/')) return reject(new Error('Please select a valid image file.'));
+                if (file.type === 'image/svg+xml') {
+                    const reader = new FileReader();
+                    reader.onload = (ev) => resolve(ev.target.result);
+                    reader.readAsDataURL(file);
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.naturalWidth, h = img.naturalHeight;
+                        if (w > 600) { h = Math.round((h * 600) / w); w = 600; }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w; canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/png'));
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        window.triggerQuickLogoUpload = function() {
+            if (!requireAdmin()) return;
+            const inp = document.getElementById('sidebar-logo-file-input');
+            inp.value = '';
+            inp.click();
+        };
+
+        window.handleLogoUpload = async function(e) {
+            if (!requireAdmin()) return;
+            const file = e.target.files?.[0];
+            e.target.value = '';
+            if (!file) return;
+            try {
+                const dataUrl = await processCustomLogoFile(file);
+                state.pendingLogoUrl = dataUrl;
+                state.settings.logoUrl = dataUrl;
+                applySettingsUI();
+                updateSettingsLogoPreview();
+                saveToLocalStorage();
+                if (currentUser && db) {
+                    try { await setDoc(getUserDoc('settings', 'workspace'), { logoUrl: dataUrl }, { merge: true }); } catch (err) {}
+                }
+                showToast('Custom logo saved!');
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        };
+
+        window.resetCustomLogo = async function() {
+            if (!requireAdmin()) return;
+            state.pendingLogoUrl = '';
+            state.settings.logoUrl = '';
+            applySettingsUI();
+            updateSettingsLogoPreview();
+            saveToLocalStorage();
+            if (currentUser && db) {
+                try { await setDoc(getUserDoc('settings', 'workspace'), { logoUrl: '' }, { merge: true }); } catch (err) {}
+            }
+            showToast('Reset to default IITA-CGIAR CDO logo.');
+        };
+
+        window.handleSaveSettings = async function(e) {
+            e.preventDefault();
+            if (!requireAdmin()) return;
+            state.settings.appName = document.getElementById('set-app-name').value.trim();
+            state.settings.instName = document.getElementById('set-inst-name').value.trim();
+            state.settings.logoUrl = state.pendingLogoUrl || '';
+            state.settings.adminUser = document.getElementById('set-admin-user').value.trim() || 'admin';
+
+            const newPass = document.getElementById('set-admin-pass').value;
+            if (newPass) {
+                state.settings.adminPassHash = await sha256(newPass);
+            }
+
+            state.settings.handles = {
+                LinkedIn: document.getElementById('set-li-handle').value.trim(),
+                Instagram: document.getElementById('set-ig-handle').value.trim(),
+                X: document.getElementById('set-x-handle').value.trim(),
+                Facebook: document.getElementById('set-fb-handle').value.trim()
+            };
+
+            const apiKeyVal = document.getElementById('set-gemini-key').value.trim();
+            try {
+                if (apiKeyVal) localStorage.setItem(LS_GEMINI_KEY, apiKeyVal);
+                else localStorage.removeItem(LS_GEMINI_KEY);
+            } catch (err) {}
+
+            closeModal('settings-modal');
+            applySettingsUI();
+            renderPostPreview();
+            saveToLocalStorage();
+            if (currentUser && db) {
+                try { await setDoc(getUserDoc('settings', 'workspace'), state.settings, { merge: true }); } catch (err) {}
+            }
+            showToast('Workspace & security settings saved!');
+        };
+
+        window.openDockModal = function() {
+            if (!requireAdmin()) return;
+            const container = document.getElementById('dock-edit-fields');
+            container.innerHTML = (state.settings.dock || []).map((item, idx) => `
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+                    <input type="text" data-dock-name="${idx}" value="${escapeHtml(item.name)}" placeholder="Label" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs">
+                    <input type="url" data-dock-url="${idx}" value="${escapeHtml(item.url)}" placeholder="https://..." class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs">
+                </div>
+            `).join('');
+            document.getElementById('dock-modal').classList.remove('hidden');
+        };
+
+        window.handleSaveDock = async function(e) {
+            e.preventDefault();
+            if (!requireAdmin()) return;
+            state.settings.dock = state.settings.dock.map((item, idx) => ({
+                ...item,
+                name: document.querySelector(`[data-dock-name="${idx}"]`).value.trim() || item.name,
+                url: document.querySelector(`[data-dock-url="${idx}"]`).value.trim() || item.url
+            }));
+            closeModal('dock-modal');
+            renderQuickLaunchDock();
+            saveToLocalStorage();
+            if (currentUser && db) {
+                try { await setDoc(getUserDoc('settings', 'workspace'), state.settings, { merge: true }); } catch (err) {}
+            }
+            showToast('Quick-Launch Dock updated!');
+        };
+
+        // -------------------------------------------------------------------
+        // 6. MODULE 1: CONTENT CALENDAR, KANBAN & EVERGREEN BANK
+        // -------------------------------------------------------------------
+        window.setCalendarView = function(view) {
+            state.calendarView = view;
+            document.querySelectorAll('.cal-view-btn').forEach(b => {
+                b.className = 'cal-view-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5';
+            });
+            document.getElementById('view-btn-' + view).className = 'cal-view-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-iita-700 shadow-xs flex items-center gap-1.5';
+
+            document.getElementById('calendar-month-view').classList.toggle('hidden', view !== 'month');
+            document.getElementById('calendar-kanban-view').classList.toggle('hidden', view !== 'kanban');
+            document.getElementById('calendar-evergreen-view').classList.toggle('hidden', view !== 'evergreen');
+            document.getElementById('month-nav-controls').classList.toggle('hidden', view !== 'month');
+            renderCalendar();
+        };
+
+        window.changeMonth = function(delta) {
+            state.currentMonth = new Date(state.currentMonth.getFullYear(), state.currentMonth.getMonth() + delta, 1);
+            renderCalendar();
+        };
+
+        function getFilteredPosts() {
+            const pillar = document.getElementById('filter-pillar').value;
+            const plat = document.getElementById('filter-platform').value;
+            return state.posts.filter(p => {
+                if (pillar !== 'ALL' && p.pillar !== pillar) return false;
+                if (plat !== 'ALL' && !(p.platforms || []).includes(plat)) return false;
+                return true;
+            });
+        }
+
+        window.handlePostClick = function(postId) {
+            if (state.isAdmin) openPostModal(postId);
+            else openViewerPostModal(postId);
+        };
+
+        window.openViewerPostModal = function(postId) {
+            const post = state.posts.find(p => p.id === postId);
+            if (!post) return;
+            document.getElementById('vp-title').textContent = post.title || 'Post Details';
+            document.getElementById('vp-date').textContent = post.date || 'TBD';
+            const stEl = document.getElementById('vp-status');
+            stEl.textContent = post.status || 'Idea';
+            stEl.className = `px-2.5 py-1 rounded-lg border font-semibold ${statusColors[post.status] || statusColors['Idea']}`;
+            document.getElementById('vp-pillar').textContent = post.pillar || '';
+            document.getElementById('vp-platforms').innerHTML = (post.platforms || []).map(pl => platformIcons[pl] || '').join('');
+            document.getElementById('vp-caption').textContent = post.caption || 'No caption drafted yet.';
+
+            const fBox = document.getElementById('vp-flyer-box');
+            if (post.flyerUrl) {
+                document.getElementById('vp-flyer-img').src = post.flyerUrl;
+                fBox.classList.remove('hidden');
+            } else {
+                fBox.classList.add('hidden');
+            }
+
+            const nBox = document.getElementById('vp-notes-box');
+            if (post.mediaNotes) {
+                document.getElementById('vp-notes').textContent = post.mediaNotes;
+                nBox.classList.remove('hidden');
+            } else {
+                nBox.classList.add('hidden');
+            }
+
+            document.getElementById('vp-preview-btn').onclick = () => {
+                closeModal('viewer-post-modal');
+                previewPostFromCard(post.id);
+            };
+            document.getElementById('viewer-post-modal').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        };
+
+        window.renderCalendar = function() {
+            const posts = getFilteredPosts();
+            if (state.calendarView === 'month') renderMonthGrid(posts);
+            else if (state.calendarView === 'kanban') renderKanbanBoard(posts);
+            else renderEvergreenBank(posts.filter(p => p.evergreen));
+        };
+
+        function renderMonthGrid(posts) {
+            const y = state.currentMonth.getFullYear();
+            const m = state.currentMonth.getMonth();
+            document.getElementById('current-month-label').textContent = state.currentMonth.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+
+            const firstDay = new Date(y, m, 1).getDay();
+            const daysInMonth = new Date(y, m + 1, 0).getDate();
+            let html = '';
+
+            for (let i = 0; i < firstDay; i++) html += `<div class="min-h-[110px] bg-slate-50/60 p-2"></div>`;
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const dayPosts = posts.filter(p => p.date === dateStr);
+                const chips = dayPosts.map(p => {
+                    const cls = statusColors[p.status] || statusColors['Idea'];
+                    return `
+                        <div onclick="event.stopPropagation(); handlePostClick('${p.id}')" class="mt-1 p-1.5 rounded-lg border text-[11px] cursor-pointer hover:opacity-90 transition-opacity ${cls}">
+                            <div class="font-semibold flex items-center gap-1 truncate">
+                                ${p.evergreen ? '<i class="fa-solid fa-leaf text-emerald-600 text-[9px]"></i>' : ''}
+                                ${p.flyerUrl ? '<i class="fa-regular fa-image text-gold-600 text-[10px]" title="Flyer Attached"></i>' : ''}
+                                <span class="truncate">${escapeHtml(p.title)}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                const clickAttr = state.isAdmin ? `onclick="openPostModal(null, '${dateStr}')"` : '';
+                html += `
+                    <div ${clickAttr} class="min-h-[110px] p-2 ${state.isAdmin ? 'hover:bg-iita-50/30 cursor-pointer' : ''} transition-colors">
+                        <div class="text-xs font-bold text-slate-600">${day}</div>
+                        ${chips}
+                    </div>
+                `;
+            }
+            document.getElementById('calendar-grid').innerHTML = html;
+        }
+
+        function renderKanbanBoard(posts) {
+            const stages = ['Idea', 'Graphics Needed', 'Pending Review', 'Ready to Post', 'Published'];
+            document.getElementById('calendar-kanban-view').innerHTML = stages.map(stage => {
+                const items = posts.filter(p => p.status === stage);
+                const cards = items.length === 0
+                    ? `<p class="text-xs text-slate-400 italic text-center py-6">No posts</p>`
+                    : items.map(p => `
+                        <div onclick="handlePostClick('${p.id}')" class="bg-white p-3 rounded-xl border border-slate-200 shadow-xs hover:border-iita-600 cursor-pointer space-y-2 transition-all">
+                            <div class="flex items-center justify-between text-[10px] text-slate-500">
+                                <span><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(p.date || 'TBD')}</span>
+                                <span class="flex gap-1.5">${(p.platforms || []).map(pl => platformIcons[pl] || '').join('')}</span>
+                            </div>
+                            ${p.flyerUrl
+                                ? `<div class="w-full h-28 rounded-lg overflow-hidden border border-slate-200 bg-slate-100 relative">
+                                       <img src="${p.flyerUrl}" alt="Flyer" class="w-full h-full object-cover">
+                                       ${p.flyerMeta?.aspectLabel ? `<span class="absolute bottom-1 right-1 bg-slate-900/75 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">${escapeHtml(p.flyerMeta.aspectLabel)}</span>` : ''}
+                                   </div>`
+                                : (state.isAdmin
+                                    ? `<button type="button" onclick="event.stopPropagation(); triggerQuickCardFlyer('${p.id}')" class="w-full py-2.5 border border-dashed border-slate-300 rounded-lg text-[11px] font-semibold text-slate-500 hover:border-iita-600 hover:text-iita-700 hover:bg-iita-50/40 transition-colors flex items-center justify-center gap-1.5">
+                                           <i class="fa-solid fa-cloud-arrow-up text-gold-600"></i><span>Upload Flyer</span>
+                                       </button>`
+                                    : '')
+                            }
+                            <h5 class="text-xs font-bold text-slate-900 leading-snug">${escapeHtml(p.title)}</h5>
+                            <div class="flex items-center justify-between pt-1.5 border-t border-slate-100">
+                                <span class="text-[10px] font-medium bg-iita-50 text-iita-700 px-1.5 py-0.5 rounded truncate max-w-[120px]">${escapeHtml(p.pillar || '')}</span>
+                                <button type="button" onclick="event.stopPropagation(); previewPostFromCard('${p.id}')" class="text-[10px] font-semibold text-iita-700 hover:underline">Preview</button>
+                            </div>
+                        </div>
+                    `).join('');
+
+                return `
+                    <div class="bg-slate-100/80 rounded-2xl p-3 border border-slate-200 flex flex-col">
+                        <div class="flex items-center justify-between mb-3 px-1">
+                            <span class="text-xs font-bold text-slate-800">${stage}</span>
+                            <span class="text-[11px] font-bold bg-white text-iita-700 px-2 py-0.5 rounded-full border border-slate-200">${items.length}</span>
+                        </div>
+                        <div class="space-y-2.5 flex-1">${cards}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderEvergreenBank(items) {
+            const grid = document.getElementById('evergreen-grid');
+            if (!items.length) {
+                grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-500">No Evergreen posts yet.</div>`;
+                return;
+            }
+            grid.innerHTML = items.map(p => `
+                <div onclick="handlePostClick('${p.id}')" class="bg-white rounded-2xl border border-slate-200 shadow-xs hover:border-iita-600 p-4 cursor-pointer space-y-2.5 flex flex-col justify-between transition-all">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Evergreen</span>
+                            <span class="flex gap-1.5 text-xs">${(p.platforms || []).map(pl => platformIcons[pl] || '').join('')}</span>
+                        </div>
+                        ${p.flyerUrl
+                            ? `<div class="w-full h-36 rounded-xl overflow-hidden border border-slate-200 bg-slate-100"><img src="${p.flyerUrl}" alt="Flyer" class="w-full h-full object-cover"></div>`
+                            : (state.isAdmin
+                                ? `<button type="button" onclick="event.stopPropagation(); triggerQuickCardFlyer('${p.id}')" class="w-full py-3 border border-dashed border-slate-300 rounded-xl text-xs font-semibold text-slate-500 hover:border-iita-600 hover:text-iita-700 flex items-center justify-center gap-1.5"><i class="fa-solid fa-cloud-arrow-up text-gold-600"></i><span>Upload Flyer</span></button>`
+                                : '')
+                        }
+                        <h5 class="text-sm font-bold text-slate-900">${escapeHtml(p.title)}</h5>
+                        <p class="text-xs text-slate-600 line-clamp-3">${escapeHtml(p.caption)}</p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                        <span class="truncate">${escapeHtml(p.pillar || '')}</span>
+                        <button type="button" onclick="event.stopPropagation(); previewPostFromCard('${p.id}')" class="font-semibold text-iita-700 hover:underline shrink-0">Preview</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.triggerQuickCardFlyer = function(postId) {
+            if (!requireAdmin()) return;
+            state.quickUploadPostId = postId;
+            const inp = document.getElementById('quick-card-flyer-input');
+            inp.value = '';
+            inp.click();
+        };
+
+        window.handleQuickCardFlyerUpload = async function(e) {
+            if (!requireAdmin()) return;
+            const file = e.target.files[0];
+            const postId = state.quickUploadPostId;
+            if (!file || !postId) return;
+            try {
+                const opt = await optimizeFlyerImage(file);
+                const payload = { flyerUrl: opt.dataUrl, flyerMeta: { width: opt.width, height: opt.height, aspectLabel: opt.aspectLabel } };
+                if (currentUser && db) {
+                    await updateDoc(getUserDoc('posts2027', postId), payload);
+                } else {
+                    const idx = state.posts.findIndex(p => p.id === postId);
+                    if (idx > -1) state.posts[idx] = { ...state.posts[idx], ...payload };
+                    saveToLocalStorage();
+                    renderCalendar();
+                    populatePreviewPostSelect();
+                }
+                showToast('Training flyer attached!');
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        };
+
+        window.previewPostFromCard = function(postId) {
+            switchTab('previewer');
+            loadPostIntoPreviewer(postId);
+        };
+
+        // Admin Post Modal Handlers
+        function updateModalFlyerUI() {
+            const dz = document.getElementById('modal-flyer-dropzone');
+            const card = document.getElementById('modal-flyer-preview-card');
+            if (state.modalFlyer?.dataUrl) {
+                dz.classList.add('hidden');
+                card.classList.remove('hidden');
+                document.getElementById('modal-flyer-img').src = state.modalFlyer.dataUrl;
+                document.getElementById('modal-flyer-aspect').textContent = state.modalFlyer.aspectLabel || 'Flyer';
+                document.getElementById('modal-flyer-dims').textContent = state.modalFlyer.width ? `${state.modalFlyer.width} × ${state.modalFlyer.height} px` : 'Optimized';
+            } else {
+                dz.classList.remove('hidden');
+                card.classList.add('hidden');
+                document.getElementById('modal-flyer-img').src = '';
+            }
+        }
+
+        window.handleModalFlyerSelect = async function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            try { state.modalFlyer = await optimizeFlyerImage(file); updateModalFlyerUI(); showToast('Flyer attached!'); }
+            catch (err) { showToast(err.message, 'error'); }
+        };
+
+        window.handleModalFlyerDrop = async function(e) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('border-iita-600', 'bg-iita-50');
+            const file = e.dataTransfer?.files?.[0];
+            if (!file) return;
+            try { state.modalFlyer = await optimizeFlyerImage(file); updateModalFlyerUI(); showToast('Flyer attached!'); }
+            catch (err) { showToast(err.message, 'error'); }
+        };
+
+        window.removeModalFlyer = function() {
+            state.modalFlyer = null;
+            document.getElementById('modal-flyer-input').value = '';
+            updateModalFlyerUI();
+        };
+
+        window.openModalInPreviewer = function() {
+            const cap = document.getElementById('post-caption').value;
+            const plat = document.querySelector('input[name="post-platforms"]:checked')?.value || 'LinkedIn';
+            const postId = document.getElementById('post-id').value || null;
+            state.preview.loadedPostId = postId;
+            if (state.modalFlyer?.dataUrl) {
+                state.preview.imageUrl = state.modalFlyer.dataUrl;
+                state.preview.imageMeta = { width: state.modalFlyer.width, height: state.modalFlyer.height, aspectLabel: state.modalFlyer.aspectLabel };
+                document.getElementById('upload-filename').textContent = 'Loaded from training post';
+            }
+            document.getElementById('preview-caption').value = cap;
+            closeModal('post-modal');
+            setPreviewPlatform(plat);
+            switchTab('previewer');
+            if (postId) document.getElementById('preview-post-select').value = postId;
+            updateSavePreviewFlyerButton();
+        };
+
+        window.openPostModal = function(postId = null, prefillDate = null, prefillCaption = null, prefillPlatform = null, prefillEvergreen = false, prefillFlyer = null) {
+            if (!requireAdmin()) return;
+            document.getElementById('post-form').reset();
+            document.getElementById('post-id').value = '';
+            document.getElementById('btn-delete-post').classList.add('hidden');
+            document.getElementById('post-modal-title').textContent = 'Schedule 2027 Training Post';
+            state.modalFlyer = null;
+
+            if (postId) {
+                const post = state.posts.find(p => p.id === postId);
+                if (post) {
+                    document.getElementById('post-modal-title').textContent = 'Edit Training Post';
+                    document.getElementById('post-id').value = post.id;
+                    document.getElementById('post-title').value = post.title || '';
+                    document.getElementById('post-pillar').value = post.pillar || 'Flagship Training Promos';
+                    document.getElementById('post-date').value = post.date || '2027-01-15';
+                    document.getElementById('post-status').value = post.status || 'Idea';
+                    document.getElementById('post-evergreen').checked = !!post.evergreen;
+                    document.getElementById('post-caption').value = post.caption || '';
+                    document.getElementById('post-media-notes').value = post.mediaNotes || '';
+                    if (post.flyerUrl) state.modalFlyer = { dataUrl: post.flyerUrl, ...(post.flyerMeta || {}) };
+                    document.querySelectorAll('input[name="post-platforms"]').forEach(cb => cb.checked = (post.platforms || []).includes(cb.value));
+                    document.getElementById('btn-delete-post').classList.remove('hidden');
+                }
+            } else {
+                document.getElementById('post-date').value = prefillDate || '2027-01-20';
+                document.getElementById('post-evergreen').checked = !!prefillEvergreen;
+                if (prefillCaption) document.getElementById('post-caption').value = prefillCaption;
+                if (prefillPlatform) document.querySelectorAll('input[name="post-platforms"]').forEach(cb => cb.checked = cb.value === prefillPlatform);
+                if (prefillFlyer) state.modalFlyer = prefillFlyer;
+            }
+            updateModalFlyerUI();
+            document.getElementById('post-modal').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        };
+
+        window.handleSavePost = async function(e) {
+            e.preventDefault();
+            if (!requireAdmin()) return;
+            const id = document.getElementById('post-id').value;
+            const platforms = Array.from(document.querySelectorAll('input[name="post-platforms"]:checked')).map(cb => cb.value);
+            if (!platforms.length) return showToast('Select at least one channel.', 'error');
+
+            const data = {
+                title: document.getElementById('post-title').value.trim(),
+                pillar: document.getElementById('post-pillar').value,
+                date: document.getElementById('post-date').value,
+                status: document.getElementById('post-status').value,
+                evergreen: document.getElementById('post-evergreen').checked,
+                platforms,
+                caption: document.getElementById('post-caption').value.trim(),
+                mediaNotes: document.getElementById('post-media-notes').value.trim(),
+                flyerUrl: state.modalFlyer?.dataUrl || null,
+                flyerMeta: state.modalFlyer ? { width: state.modalFlyer.width || null, height: state.modalFlyer.height || null, aspectLabel: state.modalFlyer.aspectLabel || 'Flyer' } : null
+            };
+            closeModal('post-modal');
+
+            if (currentUser && db) {
+                if (id) await updateDoc(getUserDoc('posts2027', id), data);
+                else await addDoc(getUserCol('posts2027'), data);
+            } else {
+                if (id) {
+                    const idx = state.posts.findIndex(p => p.id === id);
+                    if (idx > -1) state.posts[idx] = { id, ...data };
+                } else {
+                    state.posts.push({ id: 'post-' + Date.now(), ...data });
+                }
+                state.posts.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+                saveToLocalStorage();
+                renderCalendar();
+                populatePreviewPostSelect();
+            }
+            showToast('Training post saved!');
+        };
+
+        window.handleDeletePost = async function() {
+            if (!requireAdmin()) return;
+            const id = document.getElementById('post-id').value;
+            if (!id) return;
+            closeModal('post-modal');
+            if (currentUser && db) {
+                await deleteDoc(getUserDoc('posts2027', id));
+            } else {
+                state.posts = state.posts.filter(p => p.id !== id);
+                saveToLocalStorage();
+                renderCalendar();
+                populatePreviewPostSelect();
+            }
+            showToast('Post deleted.');
+        };
+
+        // -------------------------------------------------------------------
+        // 7. MODULE 2: AI CAPTION & PLATFORM ADAPTER + UTM BUILDER
+        // -------------------------------------------------------------------
+        const captionPresets = {
+            masterclass: { brief: 'Announcing the 2027 Climate-Smart Agriculture & Agribusiness Innovation Masterclass by IITA-CDO. 3-day virtual + practical session for researchers, agripreneurs, and development practitioners. Certificate awarded.', url: 'https://learn.iita.org/courses/csa-2027', slug: 'csa_masterclass_2027' },
+            nuggets: { brief: 'Training Nuggets carousel: 5 Power BI shortcuts every agricultural researcher should know to clean field survey data and build interactive impact dashboards.', url: '', slug: 'powerbi_nuggets' },
+            fellows: { brief: 'Fellows in Focus spotlight featuring an MSc Soil Science Fellow (#Soils4Liberia) sharing how IITA laboratory mentorship shaped their climate resilience research.', url: 'https://www.iita.org/capacity-development/', slug: 'fellows_focus_2027' },
+            recap: { brief: 'Recap of the 2-day IITA–Rome Business School Agribusiness Bootcamp hosted at IITA Ibadan with CGIAR CapSha. Over 45 participants gained venture-building skills.', url: '', slug: 'rbs_bootcamp_recap' },
+            video: { brief: '25-second vertical video clip with a facilitator sharing the #1 mistake applicants make in Statement of Purpose (SOP) essays for graduate research fellowships.', url: 'https://learn.iita.org/fellowships', slug: 'sop_video_tip' }
+        };
+
+        window.applyCaptionPreset = function(key) {
+            const p = captionPresets[key];
+            document.getElementById('caption-brief').value = p.brief;
+            document.getElementById('utm-base-url').value = p.url;
+            document.getElementById('utm-slug').value = p.slug;
+            updateUtmPreview();
+        };
+
+        function buildUtmUrl(platform) {
+            const base = document.getElementById('utm-base-url').value.trim();
+            const slug = document.getElementById('utm-slug').value.trim().replace(/\s+/g, '_').toLowerCase();
+            if (!base) return '';
+            const sep = base.includes('?') ? '&' : '?';
+            return `${base}${sep}utm_source=${platform.toLowerCase()}&utm_medium=social${slug ? '&utm_campaign=' + encodeURIComponent(slug) : ''}`;
+        }
+
+        window.updateUtmPreview = function() {
+            const u = buildUtmUrl('linkedin');
+            document.getElementById('utm-preview-box').textContent = u
+                ? `Preview: ${u}`
+                : 'Preview: https://learn.iita.org/...?utm_source=linkedin&utm_medium=social&utm_campaign=csa_2027';
+        };
+
+        window.handleCaptionFlyerUpload = async function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+                state.captionFlyer = await optimizeFlyerImage(file);
+                document.getElementById('caption-flyer-empty').classList.add('hidden');
+                document.getElementById('caption-flyer-preview').classList.remove('hidden');
+                document.getElementById('caption-flyer-img').src = state.captionFlyer.dataUrl;
+                document.getElementById('caption-flyer-meta').textContent = `${state.captionFlyer.aspectLabel} • ${state.captionFlyer.width}×${state.captionFlyer.height}`;
+                showToast('Flyer attached!');
+            } catch (err) { showToast(err.message, 'error'); }
+        };
+
+        window.clearCaptionFlyer = function() {
+            state.captionFlyer = null;
+            document.getElementById('caption-flyer-input').value = '';
+            document.getElementById('caption-flyer-empty').classList.remove('hidden');
+            document.getElementById('caption-flyer-preview').classList.add('hidden');
+        };
+
+        async function callGeminiJson(prompt, schema) {
+            let apiKey = "";
+            try { apiKey = localStorage.getItem(LS_GEMINI_KEY) || ""; } catch (e) {}
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: { responseMimeType: "application/json", responseSchema: schema }
+            };
+            let delay = 1000;
+            for (let attempt = 0; attempt < 3; attempt++) {
+                const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                if (res.ok) {
+                    const json = await res.json();
+                    const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (text) return JSON.parse(text);
+                }
+                await new Promise(r => setTimeout(r, delay));
+                delay *= 2;
+            }
+            throw new Error('AI request failed');
+        }
+
+        window.generateAiCaptions = async function() {
+            if (!requireAdmin()) return;
+            const brief = document.getElementById('caption-brief').value.trim();
+            if (!brief) return showToast('Please enter a campaign brief first.', 'error');
+
+            const btn = document.getElementById('btn-generate-captions');
+            btn.disabled = true;
+            btn.innerHTML = '<span>Generating...</span>';
+
+            const useVault = document.getElementById('caption-use-vault').checked;
+            const prompt = `You are the Social Media Manager for ${state.settings.instName} (${state.settings.appName}).
+Create 4 platform-tailored social media captions for this brief: "${brief}".
+- LinkedIn: authoritative, structured with bullet points, end with a discussion question.
+- Instagram: engaging, visual, youth-friendly, include relevant hashtags.
+- X: concise (under 240 chars before link), punchy hook.
+- Facebook: warm, community-focused, clear call-to-action.
+${useVault ? 'Include relevant hashtags from: #IITA #IITACDO #CapacityDevelopment #ClimateSmartAgriculture #Agribusiness #YouthInAg #CapSha.' : ''}`;
+
+            const schema = {
+                type: "OBJECT",
+                properties: { LinkedIn: { type: "STRING" }, Instagram: { type: "STRING" }, X: { type: "STRING" }, Facebook: { type: "STRING" } },
+                required: ["LinkedIn", "Instagram", "X", "Facebook"]
+            };
+
+            let data;
+            try { data = await callGeminiJson(prompt, schema); }
+            catch (err) {
+                data = {
+                    LinkedIn: `${brief}\n\nJoin ${state.settings.instName} to build practical, career-advancing skills in African agriculture. What skill are you most excited to apply in 2027?\n\n#IITA #IITACDO #CapacityDevelopment`,
+                    Instagram: `${brief} 🌱✨\n\nSave this post and share with a colleague or young agripreneur! #IITA #IITACDO #YouthInAg #AgricultureInAfrica`,
+                    X: `${brief.slice(0, 180)} — Join @IITA_CDO! #IITA #IITACDO`,
+                    Facebook: `${brief}\n\nLearn more and connect with the ${state.settings.instName} community today. #IITA #IITACDO`
+                };
+            }
+
+            ['LinkedIn', 'Instagram', 'X', 'Facebook'].forEach(p => {
+                const utm = buildUtmUrl(p);
+                if (utm) data[p] = `${data[p]}\n\nRegister / Learn more: ${utm}`;
+            });
+
+            renderGeneratedCaptions(data);
+            btn.disabled = false;
+            btn.innerHTML = '<i data-lucide="sparkles" class="w-4 h-4 text-gold-500"></i><span>Generate 4 Platform Captions</span>';
+            if (window.lucide) lucide.createIcons();
+        };
+
+        const charLimits = { LinkedIn: 3000, Instagram: 2200, X: 280, Facebook: 63206 };
+
+        function renderGeneratedCaptions(data) {
+            const grid = document.getElementById('captions-output-grid');
+            grid.innerHTML = ['LinkedIn', 'Instagram', 'X', 'Facebook'].map(plat => `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-bold text-slate-900 flex items-center gap-2">${platformIcons[plat]} ${plat}</span>
+                        <span id="counter-${plat}" class="text-[11px] font-mono text-slate-500">0 / ${charLimits[plat]}</span>
+                    </div>
+                    <textarea id="caption-box-${plat}" rows="6" oninput="updateCaptionCounter('${plat}')" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-iita-600">${escapeHtml(data[plat] || '')}</textarea>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="copyText(document.getElementById('caption-box-${plat}').value, '${plat} caption copied!')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold py-2 px-3 rounded-xl">Copy</button>
+                        <button onclick="sendCaptionToPreviewer('${plat}')" class="flex-1 bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-semibold py-2 px-3 rounded-xl">Preview</button>
+                        <button onclick="openPostModal(null, null, document.getElementById('caption-box-${plat}').value, '${plat}', false, state.captionFlyer)" class="flex-1 bg-iita-700 hover:bg-iita-800 text-white text-xs font-semibold py-2 px-3 rounded-xl">Calendar</button>
+                    </div>
+                </div>
+            `).join('');
+            ['LinkedIn', 'Instagram', 'X', 'Facebook'].forEach(updateCaptionCounter);
+        }
+
+        window.updateCaptionCounter = function(plat) {
+            const len = (document.getElementById('caption-box-' + plat)?.value || '').length;
+            const max = charLimits[plat];
+            const el = document.getElementById('counter-' + plat);
+            if (!el) return;
+            el.textContent = `${len} / ${max}`;
+            el.className = len > max ? 'text-[11px] font-mono font-bold text-red-600' : 'text-[11px] font-mono text-slate-500';
+        };
+
+        window.sendCaptionToPreviewer = function(plat) {
+            document.getElementById('preview-caption').value = document.getElementById('caption-box-' + plat).value;
+            if (state.captionFlyer?.dataUrl) {
+                state.preview.imageUrl = state.captionFlyer.dataUrl;
+                state.preview.imageMeta = { width: state.captionFlyer.width, height: state.captionFlyer.height, aspectLabel: state.captionFlyer.aspectLabel };
+            }
+            setPreviewPlatform(plat);
+            switchTab('previewer');
+            showToast(`Loaded into ${plat} Previewer`);
+        };
+
+        // -------------------------------------------------------------------
+        // 8. MODULE 3: POST PREVIEWER
+        // -------------------------------------------------------------------
+        const formatTips = {
+            LinkedIn: '2027 LinkedIn Tip: PDF Document Carousels ("Training Nuggets") averaged 97.9% ER in 2026. End with a discussion question and tag IITA HQ / CapSha within 1 hour.',
+            Instagram: '2027 Instagram Tip: Post 20–35s Reels (2x/week) to break past the 2.5K reach ceiling, and auto-sync to Facebook Reels & Stories.',
+            X: '2027 X Tip: Edit native videos to 20–30s with burned-in captions and an immediate 3-second hook to beat the 20-second viewer retention cliff.',
+            Facebook: '2027 Facebook Tip: Auto-sync Instagram Reels & Stories via Meta Business Suite (Facebook Reels watch time jumped +5,700% in 2026).'
+        };
+
+        function populatePreviewPostSelect() {
+            const sel = document.getElementById('preview-post-select');
+            if (!sel) return;
+            const cur = state.preview.loadedPostId || sel.value;
+            sel.innerHTML = `<option value="">— Select a saved training post —</option>` +
+                state.posts.map(p => `<option value="${p.id}">${p.flyerUrl ? '🖼️ ' : ''}${escapeHtml(p.date || '')} — ${escapeHtml(p.title)}</option>`).join('');
+            if (cur && state.posts.some(p => p.id === cur)) sel.value = cur;
+        }
+
+        function updateSavePreviewFlyerButton() {
+            const btn = document.getElementById('btn-save-preview-flyer');
+            if (btn) btn.classList.toggle('hidden', !(state.isAdmin && state.preview.loadedPostId && state.preview.imageUrl));
+        }
+
+        window.loadPostIntoPreviewer = function(postId) {
+            state.preview.loadedPostId = postId || null;
+            if (!postId) { updateSavePreviewFlyerButton(); return; }
+            const post = state.posts.find(p => p.id === postId);
+            if (!post) return;
+            document.getElementById('preview-caption').value = post.caption || '';
+            if (post.flyerUrl) {
+                state.preview.imageUrl = post.flyerUrl;
+                state.preview.imageMeta = post.flyerMeta || null;
+                document.getElementById('upload-filename').textContent = `Flyer: ${post.title}`;
+            } else {
+                state.preview.imageUrl = null;
+                state.preview.imageMeta = null;
+                document.getElementById('upload-filename').textContent = 'No flyer attached yet';
+            }
+            setPreviewPlatform((post.platforms && post.platforms[0]) || 'LinkedIn');
+            populatePreviewPostSelect();
+            updateSavePreviewFlyerButton();
+        };
+
+        window.savePreviewFlyerToPost = async function() {
+            if (!requireAdmin()) return;
+            const postId = state.preview.loadedPostId;
+            if (!postId || !state.preview.imageUrl) return;
+            const payload = { flyerUrl: state.preview.imageUrl, flyerMeta: state.preview.imageMeta || { aspectLabel: 'Flyer' } };
+            if (currentUser && db) {
+                await updateDoc(getUserDoc('posts2027', postId), payload);
+            } else {
+                const idx = state.posts.findIndex(p => p.id === postId);
+                if (idx > -1) state.posts[idx] = { ...state.posts[idx], ...payload };
+                saveToLocalStorage();
+                renderCalendar();
+                populatePreviewPostSelect();
+            }
+            showToast('Flyer saved to training post!');
+        };
+
+        window.handlePreviewImageUpload = async function(e) {
+            if (!requireAdmin()) return;
+            const file = e.target.files[0];
+            if (!file) return;
+            document.getElementById('upload-filename').textContent = file.name;
+            try {
+                const opt = await optimizeFlyerImage(file);
+                state.preview.imageUrl = opt.dataUrl;
+                state.preview.imageMeta = { width: opt.width, height: opt.height, aspectLabel: opt.aspectLabel };
+                renderPostPreview();
+                updateSavePreviewFlyerButton();
+            } catch (err) { showToast(err.message, 'error'); }
+        };
+
+        window.clearPreviewImage = function() {
+            if (!requireAdmin()) return;
+            state.preview.imageUrl = null;
+            state.preview.imageMeta = null;
+            document.getElementById('preview-image-input').value = '';
+            document.getElementById('upload-filename').textContent = 'Choose image from device...';
+            renderPostPreview();
+            updateSavePreviewFlyerButton();
+        };
+
+        window.setPreviewPlatform = function(plat) {
+            state.preview.platform = plat;
+            document.querySelectorAll('.plat-btn').forEach(b => {
+                b.className = b.dataset.plat === plat
+                    ? 'plat-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-iita-700 text-white'
+                    : 'plat-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100';
+            });
+            renderPostPreview();
+        };
+
+        window.setPreviewAspect = function(aspect) {
+            state.preview.aspect = aspect;
+            document.querySelectorAll('.aspect-btn').forEach(b => {
+                b.className = b.dataset.aspect === aspect
+                    ? 'aspect-btn py-2 rounded-xl border text-xs font-semibold bg-iita-700 text-white border-iita-700'
+                    : 'aspect-btn py-2 rounded-xl border text-xs font-semibold bg-white text-slate-700 border-slate-200 hover:bg-slate-50';
+            });
+            renderPostPreview();
+        };
+
+        window.renderPostPreview = function() {
+            const plat = state.preview.platform;
+            const handle = state.settings.handles[plat] || state.settings.instName;
+            const caption = document.getElementById('preview-caption').value || 'Select a training post to preview its caption...';
+            document.getElementById('preview-format-tip-text').textContent = formatTips[plat];
+
+            const mediaHtml = state.preview.imageUrl
+                ? `<div class="w-full ${state.preview.aspect} overflow-hidden bg-slate-100"><img src="${state.preview.imageUrl}" alt="Flyer" class="w-full h-full object-cover"></div>`
+                : `<div class="w-full ${state.preview.aspect} bg-slate-100 flex flex-col items-center justify-center text-slate-400 p-6 text-center"><i class="fa-regular fa-image text-3xl mb-2"></i><span class="text-xs font-medium">No flyer attached to this preview</span></div>`;
+
+            document.getElementById('preview-mockup-container').innerHTML = `
+                <div class="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="p-4 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-iita-700 text-white flex items-center justify-center font-bold text-xs shrink-0">IITA</div>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(handle)}</p>
+                            <p class="text-[10px] text-slate-500">${plat} • Just now • <i class="fa-solid fa-earth-africa"></i></p>
+                        </div>
+                        <i class="fa-solid fa-ellipsis text-slate-400"></i>
+                    </div>
+                    ${plat !== 'Instagram' ? `<div class="px-4 pb-3 text-xs text-slate-800 whitespace-pre-line leading-relaxed">${escapeHtml(caption)}</div>` : ''}
+                    ${mediaHtml}
+                    ${plat === 'Instagram' ? `<div class="p-4 text-xs text-slate-800 whitespace-pre-line leading-relaxed"><strong class="mr-1">${escapeHtml(handle)}</strong>${escapeHtml(caption)}</div>` : ''}
+                    <div class="px-4 py-2.5 border-t border-slate-100 flex items-center justify-around text-xs text-slate-500">
+                        <span><i class="fa-regular fa-thumbs-up mr-1"></i>Like</span>
+                        <span><i class="fa-regular fa-comment mr-1"></i>Comment</span>
+                        <span><i class="fa-solid fa-share mr-1"></i>Share</span>
+                    </div>
+                </div>
+            `;
+        };
+
+        window.sendPreviewToCalendar = function() {
+            if (!requireAdmin()) return;
+            const flyer = state.preview.imageUrl ? { dataUrl: state.preview.imageUrl, ...(state.preview.imageMeta || {}) } : null;
+            openPostModal(null, null, document.getElementById('preview-caption').value, state.preview.platform, false, flyer);
+        };
+
+        // -------------------------------------------------------------------
+        // 9. MODULE 4: BRAND & HASHTAG VAULT
+        // -------------------------------------------------------------------
+        function renderVault() {
+            const grid = document.getElementById('vault-grid');
+            grid.innerHTML = state.vault.map(v => `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 flex flex-col justify-between space-y-3">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] font-bold uppercase tracking-wider bg-iita-50 text-iita-700 px-2.5 py-0.5 rounded-full border border-iita-100">${escapeHtml(v.category)}</span>
+                            <div class="admin-only flex items-center gap-1">
+                                <button onclick="openVaultModal('${v.id}')" class="p-1.5 text-slate-400 hover:text-iita-700 rounded-lg" title="Edit"><i class="fa-solid fa-pen text-xs"></i></button>
+                                <button onclick="deleteVaultCard('${v.id}')" class="p-1.5 text-slate-400 hover:text-red-600 rounded-lg" title="Delete"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                            </div>
+                        </div>
+                        <h4 class="text-sm font-bold text-slate-900">${escapeHtml(v.title)}</h4>
+                        <p class="text-xs text-slate-600 whitespace-pre-line leading-relaxed bg-slate-50 rounded-xl p-3 border border-slate-100">${escapeHtml(v.content)}</p>
+                    </div>
+                    <button onclick="copyText(${JSON.stringify(v.content)}, 'Copied ${escapeHtml(v.title)}!')" class="w-full bg-slate-100 hover:bg-iita-700 hover:text-white text-slate-800 text-xs font-semibold py-2 rounded-xl transition-colors">
+                        Copy to Clipboard
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        window.openVaultModal = function(id = null) {
+            if (!requireAdmin()) return;
+            document.getElementById('vault-id').value = '';
+            document.getElementById('vault-title').value = '';
+            document.getElementById('vault-category').value = 'Hashtag Set';
+            document.getElementById('vault-content').value = '';
+            document.getElementById('vault-modal-title').textContent = 'Add Vault Card';
+            if (id) {
+                const item = state.vault.find(v => v.id === id);
+                if (item) {
+                    document.getElementById('vault-modal-title').textContent = 'Edit Vault Card';
+                    document.getElementById('vault-id').value = item.id;
+                    document.getElementById('vault-title').value = item.title;
+                    document.getElementById('vault-category').value = item.category;
+                    document.getElementById('vault-content').value = item.content;
+                }
+            }
+            document.getElementById('vault-modal').classList.remove('hidden');
+        };
+
+        window.handleSaveVault = async function(e) {
+            e.preventDefault();
+            if (!requireAdmin()) return;
+            const id = document.getElementById('vault-id').value;
+            const data = {
+                title: document.getElementById('vault-title').value.trim(),
+                category: document.getElementById('vault-category').value,
+                content: document.getElementById('vault-content').value.trim()
+            };
+            closeModal('vault-modal');
+            if (currentUser && db) {
+                if (id) await updateDoc(getUserDoc('vault', id), data);
+                else await addDoc(getUserCol('vault'), data);
+            } else {
+                if (id) {
+                    const idx = state.vault.findIndex(v => v.id === id);
+                    if (idx > -1) state.vault[idx] = { id, ...data };
+                } else {
+                    state.vault.push({ id: 'vault-' + Date.now(), ...data });
+                }
+                saveToLocalStorage();
+                renderVault();
+            }
+            showToast('Vault card saved!');
+        };
+
+        window.deleteVaultCard = async function(id) {
+            if (!requireAdmin()) return;
+            if (currentUser && db) {
+                await deleteDoc(getUserDoc('vault', id));
+            } else {
+                state.vault = state.vault.filter(v => v.id !== id);
+                saveToLocalStorage();
+                renderVault();
+            }
+            showToast('Vault card removed.');
+        };
+
+        // -------------------------------------------------------------------
+        // 10. MODULE 5: COMMENT RESPONDER
+        // -------------------------------------------------------------------
+        window.setSampleComment = function(text) {
+            document.getElementById('responder-input').value = text;
+        };
+
+        window.generateCommentReplies = async function() {
+            const comment = document.getElementById('responder-input').value.trim();
+            if (!comment) return showToast('Paste a comment or DM first.', 'error');
+
+            const btn = document.getElementById('btn-generate-replies');
+            btn.disabled = true;
+            btn.innerHTML = '<span>Drafting...</span>';
+
+            const prompt = `You are the Social Media Manager for ${state.settings.instName} (IITA-CDO).
+Draft 3 concise, professional replies to this public comment/DM: "${comment}".
+1. warm: Warm & Helpful
+2. direct: Direct Registration Guidance
+3. escalation: Professional Escalation (directing them to the official IITA-CDO training portal or email).`;
+
+            const schema = {
+                type: "OBJECT",
+                properties: { warm: { type: "STRING" }, direct: { type: "STRING" }, escalation: { type: "STRING" } },
+                required: ["warm", "direct", "escalation"]
+            };
+
+            let replies;
+            try { replies = await callGeminiJson(prompt, schema); }
+            catch (err) {
+                replies = {
+                    warm: `Thank you for reaching out to ${state.settings.instName}! We appreciate your interest. Please check the registration link in our post or bio for full details, and let us know if you have any questions.`,
+                    direct: `Hi there! You can register directly via our official IITA-CDO portal link in this post. All details on dates, fees, and certification are listed on the registration page.`,
+                    escalation: `Thank you for your inquiry. For specific details regarding your application or institutional partnership, please contact our Capacity Development Office team via our official portal or email.`
+                };
+            }
+
+            const cards = [
+                { key: 'warm', label: 'Warm & Helpful' },
+                { key: 'direct', label: 'Direct Registration Guidance' },
+                { key: 'escalation', label: 'Professional Escalation' }
+            ];
+
+            document.getElementById('responder-output').innerHTML = cards.map(c => `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-3 flex flex-col justify-between">
+                    <div class="space-y-2.5">
+                        <h4 class="text-xs font-bold text-iita-700">${c.label}</h4>
+                        <textarea id="reply-box-${c.key}" rows="5" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-iita-600">${escapeHtml(replies[c.key])}</textarea>
+                    </div>
+                    <button onclick="copyText(document.getElementById('reply-box-${c.key}').value, '${c.label} reply copied!')" class="w-full bg-iita-700 hover:bg-iita-800 text-white text-xs font-semibold py-2 rounded-xl transition-colors">
+                        Copy Reply
+                    </button>
+                </div>
+            `).join('');
+
+            btn.disabled = false;
+            btn.innerHTML = '<i data-lucide="message-square-reply" class="w-4 h-4 text-gold-500"></i><span>Draft 3 Institutional Replies</span>';
+            if (window.lucide) lucide.createIcons();
+        };
+
+        // -------------------------------------------------------------------
+        // 11. MODULE 6: 2026–2027 IMPACT & KPI DASHBOARD
+        // -------------------------------------------------------------------
+        window.setImpactMode = function(mode) {
+            const isBase = mode === 'baseline';
+            document.getElementById('impact-baseline-view').classList.toggle('hidden', !isBase);
+            document.getElementById('impact-live-view').classList.toggle('hidden', isBase);
+            document.getElementById('impact-btn-baseline').className = isBase ? 'px-4 py-1.5 rounded-lg text-xs font-semibold bg-white text-iita-700 shadow-xs' : 'px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-600';
+            document.getElementById('impact-btn-live').className = !isBase ? 'px-4 py-1.5 rounded-lg text-xs font-semibold bg-white text-iita-700 shadow-xs' : 'px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-600';
+            if (isBase) render2026Charts();
+            else render2027Tracker();
+        };
+
+        function render2026Charts() {
+            const liCtx = document.getElementById('chart-li-2026');
+            if (state.charts.li2026) state.charts.li2026.destroy();
+            const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+            const vals = [9969, 4689, 36906, 224, 170, 115, 7496, 3556, 29464, 6031, 1416, 4937];
+            const colors = months.map((_, i) => (i >= 3 && i <= 5) ? '#EF4444' : '#1B4332');
+
+            state.charts.li2026 = new Chart(liCtx, {
+                type: 'bar',
+                data: { labels: months, datasets: [{ label: 'LinkedIn Impressions (2026)', data: vals, backgroundColor: colors, borderRadius: 6 }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            const chCtx = document.getElementById('chart-ch-2026');
+            if (state.charts.ch2026) state.charts.ch2026.destroy();
+            state.charts.ch2026 = new Chart(chCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['LinkedIn (74.2%)', 'Instagram (15.4%)', 'X (8.0%)', 'Facebook (2.4%)'],
+                    datasets: [{ data: [104973, 21800, 11286, 3337], backgroundColor: ['#1B4332', '#D97706', '#2D6A4F', '#94A3B8'] }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } } }
+            });
+        }
+
+        window.handleSaveMetric = async function(e) {
+            e.preventDefault();
+            if (!requireAdmin()) return;
+            const entry = {
+                month: document.getElementById('metric-month').value,
+                platform: document.getElementById('metric-platform').value,
+                views: Number(document.getElementById('metric-views').value) || 0,
+                eng: Number(document.getElementById('metric-eng').value) || 0,
+                utm: Number(document.getElementById('metric-utm').value) || 0
+            };
+            if (currentUser && db) {
+                await addDoc(getUserCol('metrics2027'), entry);
+            } else {
+                state.metrics2027.push({ id: 'm-' + Date.now(), ...entry });
+                saveToLocalStorage();
+                render2027Tracker();
+            }
+            e.target.reset();
+            showToast('2027 metric logged!');
+        };
+
+        window.deleteMetric = async function(id) {
+            if (!requireAdmin()) return;
+            if (currentUser && db) {
+                await deleteDoc(getUserDoc('metrics2027', id));
+            } else {
+                state.metrics2027 = state.metrics2027.filter(m => m.id !== id);
+                saveToLocalStorage();
+                render2027Tracker();
+            }
+            showToast('Entry removed.');
+        };
+
+        function render2027Tracker() {
+            const tbody = document.getElementById('metrics-table-body');
+            if (!state.metrics2027.length) {
+                tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-6 text-center text-slate-400 italic">No 2027 entries logged yet.</td></tr>`;
+            } else {
+                tbody.innerHTML = state.metrics2027.map(m => {
+                    const er = m.views > 0 ? ((m.eng / m.views) * 100).toFixed(2) + '%' : '0%';
+                    return `
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 font-semibold text-slate-900">${escapeHtml(m.month)}</td>
+                            <td class="px-4 py-3">${escapeHtml(m.platform)}</td>
+                            <td class="px-4 py-3 font-mono">${Number(m.views).toLocaleString()}</td>
+                            <td class="px-4 py-3 font-mono">${Number(m.eng).toLocaleString()}</td>
+                            <td class="px-4 py-3 font-semibold text-iita-700">${er}</td>
+                            <td class="px-4 py-3 font-mono">${Number(m.utm).toLocaleString()}</td>
+                            <td class="px-4 py-3 text-right no-print admin-only"><button onclick="deleteMetric('${m.id}')" class="text-slate-400 hover:text-red-600"><i class="fa-solid fa-trash-can"></i></button></td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            const ctx = document.getElementById('chart-live-2027');
+            if (!ctx) return;
+            if (state.charts.live2027) state.charts.live2027.destroy();
+            state.charts.live2027 = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: state.metrics2027.map(m => `${m.month} (${m.platform})`),
+                    datasets: [
+                        { label: 'Views / Impressions', data: state.metrics2027.map(m => m.views), backgroundColor: '#1B4332', borderRadius: 6 },
+                        { label: 'Engagements', data: state.metrics2027.map(m => m.eng), backgroundColor: '#D97706', borderRadius: 6 }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        window.copyLeadershipSummary = function() {
+            const totalViews27 = state.metrics2027.reduce((s, m) => s + Number(m.views || 0), 0);
+            const totalEng27 = state.metrics2027.reduce((s, m) => s + Number(m.eng || 0), 0);
+            const summary = `${state.settings.instName} — Social Media Performance Summary
+- 2026 Verified Baseline: 141,396 organic views | 19,857 engagements | LinkedIn 16.74% ER | X 12.29% ER (100% Organic)
+- 2027 Strategic Target: 234,000+ organic views (+65%) | 27,950+ engagements (+41%)
+- 2027 Live Logged To Date: ${totalViews27.toLocaleString()} views | ${totalEng27.toLocaleString()} engagements
+- Active Scheduled Posts in Hub: ${state.posts.length} (${state.posts.filter(p => p.evergreen).length} in Evergreen Bank)`;
+            copyText(summary, 'Leadership summary copied!');
+        };
+
+        // Boot Application
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) lucide.createIcons();
+            initApp();
+        });
+    </script>
+</body>
+</html>
