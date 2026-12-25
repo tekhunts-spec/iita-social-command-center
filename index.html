@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IITA-CDO Social Media Command Center</title>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (for Social Brand Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    colors: {
+                        iita: {
+                            50: '#F0F7F4',
+                            100: '#D8EBE2',
+                            200: '#B1D7C5',
+                            500: '#40916C',
+                            600: '#2D6A4F',
+                            700: '#1B4332',
+                            800: '#133124',
+                            900: '#0B1F16'
+                        },
+                        gold: {
+                            50: '#FFFBEB',
+                            100: '#FEF3C7',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                            700: '#B45309'
+                        },
+                        iitaOrange: {
+                            500: '#F3722C',
+                            600: '#E85D04',
+                            700: '#C84B00'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body { font-family: 'Inter', system-ui, sans-serif; background-color: #F8FAFC; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+        /* Hide admin-only controls automatically when in Viewer Mode */
+        body.viewer-mode .admin-only { display: none !important; }
+        body.admin-mode .viewer-only { display: none !important; }
+        @media print {
+            aside, header, .no-print { display: none !important; }
+            main { margin: 0 !important; padding: 0 !important; }
+        }
+    </style>
+</head>
+<body class="viewer-mode text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden backdrop-blur-xs"></div>
+
+    <div class="min-h-screen flex">
+        <!-- =============================================================== -->
+        <!-- LEFT SIDEBAR                                                    -->
+        <!-- =============================================================== -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-iita-700 text-white flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0 shadow-xl">
+            <!-- Top Brand Header -->
+            <div class="p-4 border-b border-white/10 space-y-3">
+                <!-- Crisp White Logo Container -->
+                <div class="bg-white rounded-xl p-2.5 shadow-md flex items-center justify-center relative group overflow-hidden min-h-[60px]">
+                    <img id="sidebar-logo-img" src="" alt="Custom Site Logo" style="display: none; object-fit: contain; max-height: 56px; width: 100%;">
+                    <!-- Inline SVG Default Logo (IITA | CGIAR — CDO) -->
+                    <div id="sidebar-logo-default" class="w-full flex items-center justify-center">
+                        <svg viewBox="0 0 320 68" class="w-full h-auto max-h-14" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IITA CGIAR Capacity Development Office">
+                            <text x="6" y="34" font-family="Inter, system-ui, sans-serif" font-weight="900" font-size="30" fill="#E85D04" letter-spacing="-0.5">IITA</text>
+                            <path d="M6 40 Q42 37 78 40" stroke="#E85D04" stroke-width="2" fill="none" stroke-linecap="round"/>
+                            <text x="6" y="53" font-family="Inter, system-ui, sans-serif" font-weight="600" font-style="italic" font-size="7.5" fill="#E85D04">Transforming African Agriculture</text>
+                            <line x1="118" y1="10" x2="118" y2="58" stroke="#CBD5E1" stroke-width="1.5"/>
+                            <rect x="128" y="10" width="26" height="28" rx="4" fill="#0F3D2E"/>
+                            <path d="M141 15 C141 21 136 24 134 29 M141 15 C141 21 146 24 148 29 M141 14 L141 33" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round"/>
+                            <rect x="157" y="10" width="48" height="28" rx="4" fill="#0F3D2E"/>
+                            <text x="181" y="29" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="12" fill="#FFFFFF" letter-spacing="0.5">CGIAR</text>
+                            <text x="128" y="49" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="8.2" fill="#0F3D2E">CAPACITY DEVELOPMENT OFFICE</text>
+                            <text x="128" y="60" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="7.5" fill="#E85D04">SOCIAL MEDIA COMMAND CENTER</text>
+                        </svg>
+                    </div>
+                    <!-- Admin-Only Quick Change Logo Button -->
+                    <button type="button" onclick="triggerQuickLogoUpload()" title="Change Site Logo" class="admin-only absolute bottom-1 right-1 bg-slate-900/80 hover:bg-iitaOrange-600 text-white text-[10px] font-semibold px-2 py-0.5 rounded-md shadow-xs opacity-85 group-hover:opacity-100 transition-all flex items-center gap-1">
+                        <i data-lucide="camera" class="w-3 h-3"></i>
+                        <span>Change Logo</span>
+                    </button>
+                    <input type="file" id="sidebar-logo-file-input" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
+                </div>
+
+                <!-- App Name & Settings Gear (Admin Only) -->
+                <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                        <h1 id="sidebar-app-name" class="text-sm font-extrabold tracking-tight truncate">IITA-CDO Social Media Command Center</h1>
+                        <p id="sidebar-inst-name" class="text-[10px] text-iita-200 truncate">International Institute of Tropical Agriculture — Capacity Development Office</p>
+                    </div>
+                    <button onclick="openSettingsModal()" class="admin-only p-1.5 rounded-lg text-iita-200 hover:text-white hover:bg-white/10 transition-colors shrink-0" title="Workspace & Admin Settings">
+                        <i data-lucide="settings" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Access Mode Status Card in Sidebar -->
+                <div class="bg-iita-800/80 rounded-xl p-2.5 border border-white/10 space-y-2">
+                    <div class="flex items-center justify-between text-[11px]">
+                        <span id="sidebar-mode-badge" class="inline-flex items-center gap-1.5 font-bold text-amber-300">
+                            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                            <span>Viewer Mode (Read-Only)</span>
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="sync-status" class="flex items-center gap-1.5 text-[10px] text-iita-200 truncate">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+                            <span class="truncate">Browser Storage</span>
+                        </span>
+                        <button onclick="openAdminLoginModal()" class="viewer-only shrink-0 bg-iitaOrange-600 hover:bg-iitaOrange-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg transition-colors flex items-center gap-1">
+                            <i data-lucide="key-round" class="w-3 h-3"></i>
+                            <span>Admin Login</span>
+                        </button>
+                        <button onclick="logoutAdmin()" class="admin-only shrink-0 bg-white/15 hover:bg-red-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg transition-colors flex items-center gap-1">
+                            <i data-lucide="log-out" class="w-3 h-3"></i>
+                            <span>Lock</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+                <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-iita-200/70 mb-2">Core Modules</p>
+                <button onclick="switchTab('calendar')" data-tab="calendar" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white/15 text-white shadow-xs">
+                    <i data-lucide="calendar-days" class="w-4 h-4 text-gold-500 shrink-0"></i>
+                    <span>Content Calendar</span>
+                </button>
+                <button onclick="switchTab('captions')" data-tab="captions" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-iita-100 hover:bg-white/10 transition-all">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-iita-200 shrink-0"></i>
+                    <span>AI Caption &amp; UTM</span>
+                </button>
+                <button onclick="switchTab('previewer')" data-tab="previewer" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-iita-100 hover:bg-white/10 transition-all">
+                    <i data-lucide="eye" class="w-4 h-4 text-iita-200 shrink-0"></i>
+                    <span>Post Previewer</span>
+                </button>
+                <button onclick="switchTab('vault')" data-tab="vault" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-iita-100 hover:bg-white/10 transition-all">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-iita-200 shrink-0"></i>
+                    <span>Brand &amp; Hashtag Vault</span>
+                </button>
+                <button onclick="switchTab('responder')" data-tab="responder" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-iita-100 hover:bg-white/10 transition-all">
+                    <i data-lucide="message-square-reply" class="w-4 h-4 text-iita-200 shrink-0"></i>
+                    <span>Comment Responder</span>
+                </button>
+                <button onclick="switchTab('impact')" data-tab="impact" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-iita-100 hover:bg-white/10 transition-all">
+                    <i data-lucide="bar-chart-3" class="w-4 h-4 text-iita-200 shrink-0"></i>
+                    <span>Impact &amp; KPI Dashboard</span>
+                </button>
+            </nav>
+
+            <!-- Quick-Launch Dock -->
+            <div class="p-4 border-t border-white/10 bg-iita-800/50">
+                <div class="flex items-center justify-between mb-2.5">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-iita-200">Quick-Launch Dock</span>
+                    <button onclick="openDockModal()" class="admin-only text-[11px] text-gold-100 hover:text-white font-medium flex items-center gap-1">
+                        <i data-lucide="pencil" class="w-3 h-3"></i>Edit
+                    </button>
+                </div>
+                <div id="quick-launch-dock" class="grid grid-cols-2 gap-2">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- =============================================================== -->
+        <!-- MAIN WORKSPACE                                                  -->
+        <!-- =============================================================== -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <!-- Top Header Bar -->
+            <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                    <div class="min-w-0">
+                        <h2 id="page-title" class="text-base sm:text-xl font-bold text-slate-900 truncate">Content Calendar &amp; Evergreen Bank</h2>
+                        <p id="page-subtitle" class="text-xs text-slate-500 truncate">Plan 2027 campaigns, inspect training flyers, and prevent posting blackouts.</p>
+                    </div>
+                </div>
+
+                <!-- Right Header Controls: Status Badge + Login/Logout + New Post -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <!-- Viewer Mode Badge + Admin Login -->
+                    <span class="viewer-only hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+                        <i data-lucide="eye" class="w-3.5 h-3.5 text-amber-600"></i>
+                        <span>Viewer Mode (Read-Only)</span>
+                    </span>
+                    <button onclick="openAdminLoginModal()" class="viewer-only bg-iita-700 hover:bg-iita-800 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-xs transition-colors flex items-center gap-1.5">
+                        <i data-lucide="lock" class="w-3.5 h-3.5 text-gold-500"></i>
+                        <span>Admin Login</span>
+                    </button>
+
+                    <!-- Admin Mode Badge + Logout + New Post -->
+                    <span class="admin-only hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+                        <span>Admin Mode</span>
+                    </span>
+                    <button onclick="openPostModal()" class="admin-only bg-iita-700 hover:bg-iita-800 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-xs transition-colors flex items-center gap-1.5">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">New Training Post</span>
+                        <span class="sm:hidden">New</span>
+                    </button>
+                    <button onclick="logoutAdmin()" title="Lock & Return to Viewer Mode" class="admin-only bg-slate-100 hover:bg-red-50 hover:text-red-700 border border-slate-200 text-slate-700 text-xs font-semibold px-3 py-2 rounded-xl transition-colors flex items-center gap-1.5">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Lock / Logout</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Main Content Area -->
+            <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+
+                <!-- ======================================================= -->
+                <!-- MODULE 1: CONTENT CALENDAR & EVERGREEN BANK             -->
+                <!-- ======================================================= -->
+                <section id="tab-calendar" class="tab-section space-y-5">
+                    <!-- 2027 Weekly Editorial Cadence Banner -->
+                    <div class="bg-gradient-to-r from-iita-700 to-iita-600 text-white rounded-2xl p-4 sm:p-5 shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                            <div>
+                                <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider bg-iitaOrange-600 text-white px-2.5 py-0.5 rounded-full mb-1.5">
+                                    <i data-lucide="compass" class="w-3 h-3"></i> 2027 Weekly Editorial Cadence
+                                </span>
+                                <p class="text-xs sm:text-sm text-iita-50">
+                                    <strong class="text-white">Mon:</strong> Campaign Anchor &nbsp;|&nbsp;
+                                    <strong class="text-white">Wed:</strong> Training Nugget Carousel &nbsp;|&nbsp;
+                                    <strong class="text-white">Fri:</strong> Video / Impact &nbsp;|&nbsp;
+                                    <strong class="text-white">Tue &amp; Thu:</strong> Stories &amp; Replies
+                                </p>
+                            </div>
+                            <button onclick="openPostModal(null, null, null, null, true)" class="admin-only shrink-0 bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition-colors flex items-center gap-1.5">
