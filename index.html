@@ -1337,8 +1337,8 @@
         // -------------------------------------------------------------------
         // 3. DATA PERSISTENCE (FIREBASE CLOUD + LOCALSTORAGE FALLBACK)
         // -------------------------------------------------------------------
-        function getUserCol(name) { return collection(db, 'artifacts', appId, 'users', currentUser.uid, name); }
-        function getUserDoc(name, id) { return doc(db, 'artifacts', appId, 'users', currentUser.uid, name, id); }
+        function getUserCol(name) { return collection(db, 'artifacts', appId, 'users', 'shared-workspace', name); }
+        function getUserDoc(name, id) { return doc(db, 'artifacts', appId, 'users', 'shared-workspace', name, id); }
 
         function saveToLocalStorage() {
             try {
